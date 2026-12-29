@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Merry Christmas, My beautiful UU  — Keepsake Tree &amp; Live Letter</title>
+    <title>Merry Christmas, My Beautiful UU — Keepsake Tree &amp; Live Letter</title>
 
     <!-- Romantic Calligraphic, Editorial & Arabic Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,7 +53,7 @@
 
     <style>
         /* ==========================================================================
-           CANDLELIT WINTER PALETTE, GUARANTEED PUZZLE DIMENSIONS & CRISP LIVE INK
+           CANDLELIT WINTER PALETTE, MAGIC TANK & CRISP LIVE FOUNTAIN-PEN INK
            ========================================================================== */
         body {
             background: radial-gradient(circle at 28% 22%, #17362b 0%, #0e221b 46%, #071310 100%);
@@ -72,97 +72,81 @@
         }
 
         .glass-panel {
-            background: rgba(14, 34, 27, 0.76);
+            background: rgba(14, 34, 27, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(245, 200, 105, 0.3);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
 
-        /* Explicit, Guaranteed Keepsake Puzzle Board Dimensions (Never Collapses to 0px) */
-        .mahogany-frame {
-            background: linear-gradient(145deg, #471911 0%, #240c08 55%, #3b140d 100%);
-            border: 2px solid rgba(245, 200, 105, 0.65);
-            padding: 14px;
-            border-radius: 18px;
+        /* Baba Noel Animations */
+        @keyframes babaBob {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-5px) rotate(1.5deg); }
+        }
+        .baba-bob {
+            animation: babaBob 2.2s ease-in-out infinite;
+        }
+
+        @keyframes babaWave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-18deg); }
+        }
+        .baba-wave-arm {
+            transform-origin: 64px 72px;
+            animation: babaWave 0.65s ease-in-out infinite;
+        }
+
+        @keyframes babaCheerJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-10px) scale(1.05); }
+        }
+        .baba-cheer {
+            animation: babaCheerJump 0.55s ease-in-out infinite;
+        }
+
+        /* Crystalline Gift Magic Tank */
+        .magic-tank-shell {
+            background: linear-gradient(180deg, rgba(9, 24, 19, 0.88) 0%, rgba(16, 40, 32, 0.72) 100%);
+            border: 2px solid rgba(245, 200, 105, 0.58);
             box-shadow:
-                inset 0 0 20px rgba(0, 0, 0, 0.88),
-                0 24px 55px rgba(0, 0, 0, 0.78),
-                0 0 32px rgba(212, 148, 53, 0.18);
-            transition: box-shadow 0.7s ease, border-color 0.7s ease;
+                inset 0 0 22px rgba(0, 0, 0, 0.82),
+                inset 4px 0 12px rgba(255, 250, 230, 0.12),
+                0 18px 42px rgba(0, 0, 0, 0.65);
         }
 
-        .mahogany-frame.solved-glow {
-            border-color: #f5c869;
+        .magic-tank-liquid {
+            background: linear-gradient(180deg, #fbe29c 0%, #f5c869 14%, #c92d41 48%, #7a1321 100%);
             box-shadow:
-                inset 0 0 16px rgba(245, 200, 105, 0.38),
-                0 0 58px rgba(245, 200, 105, 0.6),
-                0 24px 55px rgba(0, 0, 0, 0.82);
+                0 -4px 18px rgba(245, 200, 105, 0.75),
+                inset 0 4px 10px rgba(255, 252, 235, 0.55);
+            transition: height 0.12s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        #puzzleViewport {
-            width: min(82vw, 330px);
-            height: min(82vw, 330px);
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #091712;
+        @keyframes liquidWaveShift {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .liquid-wave-crest {
+            animation: liquidWaveShift 1.8s linear infinite;
         }
 
-        @media (min-width: 640px) {
-            #puzzleViewport {
-                width: 340px;
-                height: 340px;
-            }
-        }
-
-        /* Puzzle Tiles */
-        .puzzle-tile {
-            position: relative;
-            display: block;
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            border: 0;
-            overflow: hidden;
-            border-radius: 6px;
-            background-color: #102920;
-            transition: transform 0.14s ease, filter 0.2s ease, box-shadow 0.25s ease;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .puzzle-tile:hover {
-            filter: brightness(1.07);
-        }
-        .puzzle-tile:active {
-            transform: scale(0.97);
-        }
-        .puzzle-tile canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-        .puzzle-tile-locked {
-            box-shadow: inset 0 0 0 2px rgba(245, 200, 105, 0.78);
-        }
-
-        @keyframes tileLockPulse {
-            0% { box-shadow: inset 0 0 0 3px #fffbe6, 0 0 22px rgba(245, 200, 105, 0.98); }
-            100% { box-shadow: inset 0 0 0 2px rgba(245, 200, 105, 0.72), 0 0 0 rgba(245, 200, 105, 0); }
-        }
-        .tile-just-locked {
-            animation: tileLockPulse 0.75s ease-out forwards;
-        }
-
-        /* Sweeping Glass Sheen on Portrait Reveal */
-        @keyframes glassSweep {
-            0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+        @keyframes tankBubbleRise {
+            0% { transform: translateY(0) scale(0.7); opacity: 0; }
             25% { opacity: 0.85; }
-            100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+            100% { transform: translateY(-160px) scale(1.15); opacity: 0; }
         }
-        .glass-sheen-active {
-            animation: glassSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .tank-bubble {
+            animation: tankBubbleRise var(--b-dur, 2.2s) ease-in infinite;
+            animation-delay: var(--b-delay, 0s);
+        }
+
+        @keyframes tapPulseGlow {
+            0%, 100% { box-shadow: 0 8px 26px rgba(212, 148, 53, 0.42), 0 0 0 0 rgba(245, 200, 105, 0.45); }
+            50% { box-shadow: 0 10px 32px rgba(212, 148, 53, 0.65), 0 0 0 8px rgba(245, 200, 105, 0); }
+        }
+        .tap-cta-pulse {
+            animation: tapPulseGlow 1.9s ease-in-out infinite;
         }
 
         /* Tree Fairy Lights Twinkle & Celebration Wave */
@@ -222,8 +206,7 @@
                 inset 0 0 28px rgba(184, 134, 59, 0.14);
         }
 
-        /* Zero-Reflow Pre-Laid-Out Live Ink Characters:
-           Words sit in inline-block nowrap spans so words NEVER jump lines mid-word! */
+        /* Zero-Reflow Pre-Laid-Out Live Ink Characters */
         .ink-word {
             display: inline-block;
             white-space: nowrap;
@@ -282,15 +265,19 @@
             }
         }
 
+        .letter-highlight-line .ink-char.char-settled {
+            color: #7c1826;
+        }
+
         .letter-signature-text {
             font-family: 'Great Vibes', 'Amiri', cursive;
-            font-size: 32px;
+            font-size: 34px;
             line-height: 1.25;
             color: #7c1826;
         }
         @media (min-width: 640px) {
             .letter-signature-text {
-                font-size: 36px;
+                font-size: 38px;
             }
         }
         .letter-signature-text .ink-char.char-settled {
@@ -302,7 +289,7 @@
             position: absolute;
             pointer-events: none;
             z-index: 30;
-            transition: left 0.045s linear, top 0.045s linear, opacity 0.22s ease;
+            transition: left 0.04s linear, top 0.04s linear, opacity 0.22s ease;
             filter: drop-shadow(0 3px 6px rgba(168, 110, 28, 0.42));
         }
         @keyframes nibWriteBob {
@@ -310,7 +297,7 @@
             50% { transform: translate(1.5px, -31px) rotate(-14deg); }
         }
         .nib-writing-active {
-            animation: nibWriteBob 0.2s ease-in-out infinite;
+            animation: nibWriteBob 0.18s ease-in-out infinite;
         }
 
         /* Signature Golden Flourish SVG Stroke Draw */
@@ -339,11 +326,11 @@
     </div>
 
     <!-- ==========================================================================
-         GIFT INTRO OVERLAY (Unlocks Crystal-Clear Christmas Music on Tap if Needed)
+         GIFT INTRO OVERLAY (Unlocks Crystal-Clear Christmas Music on Tap)
          ========================================================================== -->
     <div id="giftIntroOverlay"
          onclick="dismissGiftIntroAndPlayMusic()"
-         class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-pine-950/88 backdrop-blur-md transition-opacity duration-700 cursor-pointer">
+         class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-pine-950/90 backdrop-blur-md transition-opacity duration-700 cursor-pointer">
         <div class="glass-panel max-w-md w-full rounded-3xl p-8 sm:p-10 text-center border border-amberwarm-400/55 shadow-[0_25px_70px_rgba(0,0,0,0.85)] relative overflow-hidden">
             <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-amberwarm-400/15 blur-2xl"></div>
 
@@ -354,7 +341,8 @@
                 A Christmas Gift For You
             </h2>
             <p class="font-serif italic text-sm sm:text-base text-amberwarm-200/80 mb-7 leading-relaxed">
-                solve the puzzle below            </p>
+                Fill the magic tank below to open your gift
+            </p>
 
             <button type="button"
                     onclick="event.stopPropagation(); dismissGiftIntroAndPlayMusic();"
@@ -363,47 +351,48 @@
                     <i class="fa-solid fa-heart"></i>
                 </span>
                 <span class="mt-4 px-6 py-2.5 rounded-full bg-gradient-to-r from-amberwarm-500 via-amberwarm-400 to-amberwarm-500 text-pine-950 font-semibold text-sm shadow-lg group-hover:brightness-110 transition-all">
-                    Tap to Open✨
+                    Tap to Open ✨
                 </span>
             </button>
         </div>
     </div>
 
     <!-- ==========================================================================
-         TOP BAR: DISCREET PERSONALIZE STUDIO & MUSIC-BOX TOGGLE
+         TOP BAR: SYMMETRICAL MOBILE HEADER & MUSIC-BOX TOGGLE
          ========================================================================== -->
-    <header class="relative z-40 max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3">
-        <!-- Left: Discreet Personalize Button -->
-        <button id="personalizeBtn" onclick="openPersonalizeModal()"
-                class="glass-panel px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-amberwarm-300/90 hover:text-white hover:border-amberwarm-400 transition-all cursor-pointer">
-            <i class="fa-solid fa-wand-magic-sparkles text-amberwarm-400"></i>
-            <span>Personalize</span>
-        </button>
+    <header class="relative z-40 max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+        <div class="grid grid-cols-[44px_1fr_44px] sm:grid-cols-[128px_1fr_128px] items-center gap-2">
+            <!-- Left Spacer for Perfect Centering -->
+            <div aria-hidden="true" class="w-10 h-10 sm:w-28"></div>
 
-        <!-- Center: Title (Triple-click restores Personalize button when Gift Mode is active) -->
-        <div id="headerTitleTrigger" class="text-center select-none cursor-default">
-            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-amberwarm-400/85 font-medium">
-                Christmas Keepsake
-            </p>
-            <h1 class="font-display italic text-lg sm:text-2xl text-amberwarm-200 tracking-wide">
-                For <span id="headerHerName" class="text-amberwarm-400 not-italic font-semibold">My Beautiful <span style="color: lightblue;">UU</span></span>
-            </h1>
+            <!-- Center Title -->
+            <div class="text-center select-none px-1">
+                <p class="text-[9px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.3em] text-amberwarm-400/90 font-medium leading-tight">
+                    December 30 • Christmas Keepsake
+                </p>
+                <h1 class="font-display italic text-base sm:text-2xl md:text-[26px] text-amberwarm-200 tracking-wide leading-snug mt-0.5">
+                    For <span class="text-amberwarm-400 not-italic font-semibold">My Beautiful <span style="color: lightblue;">UU</span></span>
+                </h1>
+                <div class="mx-auto mt-1.5 w-20 sm:w-28 h-[1px] bg-gradient-to-r from-transparent via-amberwarm-400/60 to-transparent"></div>
+            </div>
+
+            <!-- Right: Music-Box Toggle -->
+            <div class="flex justify-end">
+                <button id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Toggle Music Box"
+                        class="glass-panel w-10 h-10 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full flex items-center justify-center gap-2 text-xs font-medium text-amberwarm-300 hover:text-white border-amberwarm-400/60 hover:border-amberwarm-400 transition-all cursor-pointer">
+                    <i id="musicIcon" class="fa-solid fa-music text-amberwarm-400 animate-pulse"></i>
+                    <span id="musicLabel" class="hidden sm:inline">Music: On</span>
+                </button>
+            </div>
         </div>
-
-        <!-- Right: Crystal-Clear Music-Box Toggle -->
-        <button id="musicBtn" onclick="toggleMusic()" aria-label="Toggle Music Box"
-                class="glass-panel px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-amberwarm-300 hover:text-white border-amberwarm-400/60 hover:border-amberwarm-400 transition-all cursor-pointer">
-            <i id="musicIcon" class="fa-solid fa-music text-amberwarm-400 animate-pulse"></i>
-            <span id="musicLabel" class="hidden sm:inline">Music: On</span>
-        </button>
     </header>
 
     <!-- ==========================================================================
-         MAIN KEEPSAKE STAGE: GRAND CHRISTMAS TREE + COUPLE PUZZLE + LIVE LETTER
+         MAIN KEEPSAKE STAGE: GRAND CHRISTMAS TREE + BABA NOEL MAGIC TANK + LETTER
          ========================================================================== -->
     <main class="relative z-30 max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-16">
-        <p id="stageInstruction" class="text-center font-serif italic text-base sm:text-lg text-amberwarm-200/90 max-w-xl mx-auto mb-5 sm:mb-7">
-            Piece our memory back together to light up the tree and get your Christmas letter.
+        <p id="stageInstruction" class="text-center font-serif italic text-sm sm:text-lg text-amberwarm-200/90 max-w-xl mx-auto mb-5 sm:mb-7">
+            Tap fast to fill the magic tank with Baba Noel and unlock your December 30 letter!
         </p>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
@@ -412,7 +401,7 @@
                  LEFT COLUMN (5 COLS): GRAND GLOWING CHRISTMAS TREE & PRESENTS
                  ==================================================================== -->
             <div class="lg:col-span-5 flex flex-col items-center justify-center">
-                <div id="christmasTreeWrapper" class="relative w-full max-w-[320px] sm:max-w-[375px] mx-auto select-none transition-all duration-700">
+                <div id="christmasTreeWrapper" class="relative w-full max-w-[310px] sm:max-w-[375px] mx-auto select-none transition-all duration-700">
                     <!-- Soft Radial Halo Behind the Tree -->
                     <div id="treeAmbientHalo" class="pointer-events-none absolute inset-6 rounded-full bg-amberwarm-400/12 blur-2xl transition-opacity duration-700"></div>
 
@@ -568,70 +557,111 @@
             </div>
 
             <!-- ====================================================================
-                 RIGHT COLUMN (7 COLS): COUPLE PHOTO PUZZLE -> AUTO LIVE-WRITTEN LETTER
+                 RIGHT COLUMN (7 COLS): BABA NOEL + MAGIC TANK -> AUTO LIVE LETTER
                  ==================================================================== -->
             <div class="lg:col-span-7 flex flex-col items-center justify-center w-full">
 
-                <!-- 1. MAHOGANY & BRUSHED-GOLD COUPLE PHOTO PUZZLE -->
-                <div id="photoSection" class="flex flex-col items-center">
-                    <div id="keepsakeFrame" class="mahogany-frame relative">
-                        <!-- Corner Gold Filigree Accents -->
-                        <span class="pointer-events-none absolute top-1.5 left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 border-amberwarm-400/75 rounded-tl"></span>
-                        <span class="pointer-events-none absolute top-1.5 right-1.5 w-3.5 h-3.5 border-t-2 border-r-2 border-amberwarm-400/75 rounded-tr"></span>
-                        <span class="pointer-events-none absolute bottom-1.5 left-1.5 w-3.5 h-3.5 border-b-2 border-l-2 border-amberwarm-400/75 rounded-bl"></span>
-                        <span class="pointer-events-none absolute bottom-1.5 right-1.5 w-3.5 h-3.5 border-b-2 border-r-2 border-amberwarm-400/75 rounded-br"></span>
+                <!-- 1. BABA NOEL & FAST-TAP GIFT MAGIC TANK SECTION -->
+                <div id="magicTankSection" class="w-full max-w-md glass-panel rounded-3xl p-5 sm:p-7 border border-amberwarm-400/45 shadow-2xl flex flex-col items-center">
 
-                        <!-- Guaranteed Explicit-Size Square Viewport -->
-                        <div id="puzzleViewport">
-                            <!-- Sliding Puzzle Grid (Each tile renders its own sliced canvas synchronously) -->
-                            <div id="puzzleGrid" class="w-full h-full grid gap-1 transition-opacity duration-500"></div>
+                    <!-- Animated Baba Noel Guide + Speech Bubble -->
+                    <div class="w-full flex items-center gap-3.5 mb-5">
+                        <div id="babaNoelAvatar" class="baba-bob shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-pine-950/75 border border-amberwarm-400/40 flex items-center justify-center p-1.5 shadow-lg">
+                            <!-- Illustrated SVG Baba Noel -->
+                            <svg viewBox="0 0 110 110" class="w-full h-full overflow-visible">
+                                <!-- Santa Coat Shoulders -->
+                                <path d="M22 104 Q24 76 55 76 Q86 76 88 104 Z" fill="#9c1f30" stroke="#f5c869" stroke-width="1.5" />
+                                <rect x="50" y="76" width="10" height="28" fill="#fffaf0" />
+                                <circle cx="55" cy="85" r="2.2" fill="#d49435" />
+                                <circle cx="55" cy="95" r="2.2" fill="#d49435" />
 
-                            <!-- Unbroken Full Photo Canvas Overlay (Hold-to-Peek & Final Solve) -->
-                            <canvas id="fullPhotoCanvas" width="680" height="680"
-                                    class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500 select-none"></canvas>
+                                <!-- Waving Left Arm -->
+                                <g class="baba-wave-arm">
+                                    <path d="M76 82 Q95 66 96 52" fill="none" stroke="#9c1f30" stroke-width="11" stroke-linecap="round" />
+                                    <circle cx="96" cy="50" r="6.5" fill="#fffaf0" />
+                                </g>
 
-                            <!-- Solve Sheen Sweep -->
-                            <div id="solveSheenBar" class="pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-0 bg-gradient-to-r from-transparent via-amberwarm-300/55 to-transparent"></div>
+                                <!-- Warm Rosy Face -->
+                                <circle cx="55" cy="52" r="19" fill="#ffd7ba" />
+                                <!-- Rosy Cheeks -->
+                                <circle cx="44" cy="55" r="3.8" fill="#f28482" opacity="0.7" />
+                                <circle cx="66" cy="55" r="3.8" fill="#f28482" opacity="0.7" />
+                                <!-- Twinkling Eyes -->
+                                <circle cx="48" cy="48" r="2.3" fill="#1e130c" />
+                                <circle cx="62" cy="48" r="2.3" fill="#1e130c" />
+                                <circle cx="48.8" cy="47.2" r="0.8" fill="#ffffff" />
+                                <circle cx="62.8" cy="47.2" r="0.8" fill="#ffffff" />
+                                <!-- Cute Nose -->
+                                <circle cx="55" cy="53" r="3" fill="#e5989b" />
 
-                            <!-- Solved Caption Ribbon -->
-                            <div id="solvedCaptionBadge" class="opacity-0 pointer-events-none transition-opacity duration-700 absolute bottom-3 inset-x-3 flex justify-center">
-                                <span class="px-4 py-1 rounded-full bg-pine-950/85 backdrop-blur-md border border-amberwarm-400/65 font-serif italic text-sm text-amberwarm-300 shadow-lg">
-                                    Merry Christmas, Always ❤️
-                                </span>
-                            </div>
+                                <!-- Fluffy White Beard & Mustache -->
+                                <path d="M36 53 Q35 80 55 83 Q75 80 74 53 Q66 60 55 58 Q44 60 36 53 Z" fill="#fffdf9" />
+                                <path d="M41 57 Q49 53 55 57 Q61 53 69 57 Q63 63 55 59 Q47 63 41 57 Z" fill="#f4ede2" />
+
+                                <!-- Classic Red Santa Hat & Pom-Pom -->
+                                <path d="M35 40 Q42 14 70 18 Q84 22 88 36 Q74 30 68 38 Z" fill="#9c1f30" />
+                                <rect x="33" y="36" width="44" height="8" rx="4" fill="#fffdf9" />
+                                <circle cx="90" cy="37" r="6" fill="#fffdf9" />
+                            </svg>
+                        </div>
+
+                        <!-- Baba Noel Speech Bubble -->
+                        <div class="relative flex-1 rounded-2xl bg-pine-950/85 border border-amberwarm-400/45 px-4 py-3 shadow-inner">
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-amberwarm-400 font-semibold mb-0.5">
+                                Baba Noel says:
+                            </p>
+                            <p id="babaSpeechText" class="font-serif italic text-sm sm:text-[15px] text-amberwarm-200 leading-snug">
+                                Tap the button fast, UU! Fill the magic tank to unlock your gift! 🎅✨
+                            </p>
                         </div>
                     </div>
 
-                    <!-- Puzzle Controls -->
-                    <div id="puzzleControls" class="mt-4 w-full max-w-[368px] flex flex-wrap items-center justify-between gap-2 text-xs text-amberwarm-200/85">
-                        <div class="flex items-center gap-2">
-                            <span class="glass-panel px-3 py-1.5 rounded-full">
-                                Moves: <strong id="moveCounter" class="text-amberwarm-400">0</strong>
-                            </span>
-                            <span class="glass-panel px-3 py-1.5 rounded-full">
-                                Locked: <strong id="lockedCounter" class="text-amberwarm-400">0/8</strong>
-                            </span>
+                    <!-- Crystalline Glass Gift Magic Tank -->
+                    <div class="w-full flex flex-col items-center">
+                        <div class="w-full flex items-center justify-between text-xs uppercase tracking-widest text-amberwarm-300/90 mb-2 px-1">
+                            <span>Christmas Magic Tank</span>
+                            <span id="tankPercentLabel" class="font-bold text-base text-amberwarm-400 tabular-nums">0%</span>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <button id="peekBtn" type="button"
-                                    onmousedown="startPeek()" onmouseup="endPeek()" onmouseleave="endPeek()"
-                                    ontouchstart="startPeek()" ontouchend="endPeek()"
-                                    class="glass-panel px-3 py-1.5 rounded-full hover:text-white hover:border-amberwarm-400 transition-colors cursor-pointer select-none">
-                                <i class="fa-regular fa-eye text-amberwarm-400 mr-1"></i>Hold to Peek
-                            </button>
+                        <div id="magicTankContainer" class="magic-tank-shell relative w-36 sm:w-40 h-52 sm:h-56 rounded-3xl overflow-hidden flex items-end p-1.5">
+                            <!-- Measurement Gauge Marks -->
+                            <div class="pointer-events-none absolute inset-y-4 right-3 z-20 flex flex-col justify-between items-end text-[10px] font-mono text-amberwarm-200/55">
+                                <span>100% —</span>
+                                <span>75% —</span>
+                                <span>50% —</span>
+                                <span>25% —</span>
+                            </div>
 
-                            <button type="button" onclick="shufflePuzzle()"
-                                    class="glass-panel px-3 py-1.5 rounded-full hover:text-white hover:border-amberwarm-400 transition-colors cursor-pointer">
-                                <i class="fa-solid fa-shuffle text-amberwarm-400 mr-1"></i>Shuffle
-                            </button>
+                            <!-- Rising Crimson-Gold Liquid Fill -->
+                            <div id="tankLiquidFill" class="magic-tank-liquid relative w-full rounded-2xl overflow-hidden" style="height: 0%;">
+                                <!-- Shimmering Liquid Surface Wave -->
+                                <div class="liquid-wave-crest absolute top-0 left-0 w-[200%] h-2.5 bg-gradient-to-r from-amberwarm-200/80 via-white/90 to-amberwarm-200/80 opacity-85"></div>
 
+                                <!-- Rising Magic Bubbles -->
+                                <span class="tank-bubble absolute bottom-2 left-4 w-2 h-2 rounded-full bg-amberwarm-200/80" style="--b-dur: 1.9s; --b-delay: 0.1s;"></span>
+                                <span class="tank-bubble absolute bottom-3 left-12 w-2.5 h-2.5 rounded-full bg-white/75" style="--b-dur: 2.4s; --b-delay: 0.6s;"></span>
+                                <span class="tank-bubble absolute bottom-1 right-8 w-1.5 h-1.5 rounded-full bg-amberwarm-200/90" style="--b-dur: 1.7s; --b-delay: 0.3s;"></span>
+                                <span class="tank-bubble absolute bottom-4 right-14 w-2 h-2 rounded-full bg-white/70" style="--b-dur: 2.1s; --b-delay: 0.9s;"></span>
+                            </div>
+
+                            <!-- Center Heart Emblem Inside Tank -->
+                            <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                                <div id="tankCenterHeart" class="w-12 h-12 rounded-full bg-pine-950/45 backdrop-blur-xs border border-amberwarm-300/40 flex items-center justify-center text-amberwarm-200/90 text-lg transition-transform duration-150">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                            </div>
                         </div>
+
+                        <!-- Rapid-Tap Button -->
+                        <button id="fillTankBtn" type="button"
+                                class="tap-cta-pulse mt-5 w-full max-w-xs py-3.5 px-6 rounded-full bg-gradient-to-r from-crimson-800 via-crimson-700 to-crimson-800 hover:brightness-110 active:scale-95 border-2 border-amberwarm-400 text-amberwarm-200 font-semibold text-base sm:text-lg tracking-wide shadow-xl transition-transform select-none touch-manipulation cursor-pointer">
+                            <i class="fa-solid fa-bolt text-amberwarm-400 mr-2"></i>Tap Fast to Fill! 🎁
+                        </button>
                     </div>
                 </div>
 
-                <!-- 2. UNFOLDED PARCHMENT LOVE LETTER (AUTOMATICALLY OPENS & LIVE-WRITES ON SOLVE) + OPTIONAL REPLY -->
-                <div id="letterAndReplySection" class="hidden mt-7 w-full max-w-xl flex-col items-center gap-6 animate-unfold">
+                <!-- 2. UNFOLDED PARCHMENT LOVE LETTER (AUTOMATICALLY OPENS & LIVE-WRITES ON 100%) + OPTIONAL REPLY -->
+                <div id="letterAndReplySection" class="hidden mt-6 w-full max-w-xl flex-col items-center gap-6 animate-unfold">
 
                     <!-- Crisp Warm Ivory Cotton Parchment Card -->
                     <article id="parchmentCard" class="ivory-paper relative w-full rounded-2xl border-2 border-amberwarm-500/75 p-6 sm:p-10 text-[#1a0e09] overflow-hidden">
@@ -685,19 +715,18 @@
                                 </svg>
                             </div>
 
-                            <!-- Live Salutation (Playfair Display Bold Italic) -->
+                            <!-- Live Salutation -->
                             <h2 id="liveSalutation" dir="auto" class="letter-salutation-text mb-4"></h2>
 
-                            <!-- Live Body Paragraphs (Crisp Lora Literary Serif) -->
+                            <!-- Live Body Paragraphs -->
                             <div id="liveBodyContainer" dir="auto" class="letter-body-text space-y-5"></div>
 
-                            <!-- Live Signature Block (Great Vibes Script + Gold Underline Flourish) -->
+                            <!-- Live Signature Block (kerolos + Gold Underline Flourish) -->
                             <div id="signatureBlock" class="mt-7 pt-2 flex flex-col items-end">
-                                <p id="liveSignOff" dir="auto" class="font-serif italic text-base sm:text-lg text-stone-600"></p>
                                 <p id="liveSignature" dir="auto" class="letter-signature-text mt-1"></p>
 
                                 <!-- Animated SVG Golden Underline Flourish -->
-                                <svg id="signatureFlourishSvg" viewBox="0 0 240 24" class="w-44 sm:w-52 h-5 mt-0.5 overflow-visible">
+                                <svg id="signatureFlourishSvg" viewBox="0 0 240 24" class="w-40 sm:w-48 h-5 mt-0.5 overflow-visible">
                                     <path id="signatureFlourishPath" class="flourish-path"
                                           d="M14 14 C 68 5, 148 20, 218 9 C 229 7, 231 15, 216 17 C 186 21, 152 13, 134 16"
                                           fill="none" stroke="#b8860b" stroke-width="2" stroke-linecap="round" />
@@ -794,612 +823,187 @@
         </div>
     </main>
 
-    <!-- ==========================================================================
-         DISCREET PERSONALIZE STUDIO MODAL
-         ========================================================================== -->
-    <div id="personalizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="bg-pine-900 border border-amberwarm-400/45 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl text-amberwarm-200">
-            <div class="flex items-center justify-between border-b border-amberwarm-400/20 pb-3 mb-4">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-wand-magic-sparkles text-amberwarm-400"></i>
-                    <h2 class="font-display text-xl text-amberwarm-300">Personalize Keepsake</h2>
-                </div>
-                <button type="button" onclick="closePersonalizeModal()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-amberwarm-300 cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="space-y-4 text-sm">
-                <!-- Couple Photo Upload (Auto-Cropped Square) -->
-                <div>
-                    <label class="block text-xs uppercase tracking-wider text-amberwarm-400 mb-1.5">Couple Photo (Auto-Cropped Square)</label>
-                    <div class="flex items-center gap-3">
-                        <img id="settingsPhotoPreview" alt="Preview" class="w-16 h-16 rounded-xl object-cover border border-amberwarm-400/50 bg-pine-950" />
-                        <div class="flex-1 flex flex-wrap gap-2">
-                            <label class="px-3.5 py-2 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-400 text-pine-950 font-semibold text-xs cursor-pointer transition-colors">
-                                <i class="fa-solid fa-image mr-1.5"></i>Upload Photo
-                                <input type="file" id="photoUploadInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
-                            </label>
-                            <button type="button" onclick="resetDefaultIllustration()"
-                                    class="px-3 py-2 rounded-xl border border-amberwarm-400/35 text-xs hover:border-amberwarm-400 transition-colors cursor-pointer">
-                                Use Default Illustration
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Names -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-amberwarm-400 mb-1">Her Name</label>
-                        <input id="inputHerName" type="text" class="w-full rounded-xl bg-pine-950 border border-amberwarm-400/30 px-3 py-2 text-sm text-white focus:border-amberwarm-400 focus:outline-none" />
-                    </div>
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-amberwarm-400 mb-1">Your Name (Signature)</label>
-                        <input id="inputHisName" type="text" class="w-full rounded-xl bg-pine-950 border border-amberwarm-400/30 px-3 py-2 text-sm text-white focus:border-amberwarm-400 focus:outline-none" />
-                    </div>
-                </div>
-
-                <!-- Salutation -->
-                <div>
-                    <label class="block text-xs uppercase tracking-wider text-amberwarm-400 mb-1">Letter Salutation</label>
-                    <input id="inputSalutation" type="text" dir="auto" class="w-full rounded-xl bg-pine-950 border border-amberwarm-400/30 px-3 py-2 text-sm text-white focus:border-amberwarm-400 focus:outline-none" />
-                </div>
-
-                <!-- Love Letter Body -->
-                <div>
-                    <label class="block text-xs uppercase tracking-wider text-amberwarm-400 mb-1">Christmas Love Letter</label>
-                    <textarea id="inputLetterBody" rows="5" dir="auto" class="w-full rounded-xl bg-pine-950 border border-amberwarm-400/30 p-3 text-sm text-white focus:border-amberwarm-400 focus:outline-none"></textarea>
-                </div>
-
-                <!-- Grid Size & Gift Mode -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-amberwarm-400 mb-1">Puzzle Grid Size</label>
-                        <select id="inputGridSize" class="w-full rounded-xl bg-pine-950 border border-amberwarm-400/30 px-3 py-2 text-sm text-white focus:border-amberwarm-400 focus:outline-none">
-                            <option value="3">3 × 3 (Classic &amp; Cozy)</option>
-                            <option value="4">4 × 4 (Romantic Challenge)</option>
-                        </select>
-                    </div>
-
-                    <div class="flex flex-col justify-center">
-                        <label class="flex items-center gap-2.5 cursor-pointer select-none mt-3 sm:mt-5">
-                            <input id="inputGiftMode" type="checkbox" class="w-4 h-4 accent-amberwarm-400 rounded" />
-                            <span class="text-xs text-amberwarm-200">
-                                <strong>Gift Mode</strong> (Hides Personalize &amp; Solve; triple-click title to reopen)
-                            </span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-amberwarm-400/20 flex items-center justify-end gap-3">
-                <button type="button" onclick="closePersonalizeModal()" class="px-4 py-2 rounded-full text-xs text-amberwarm-200/80 hover:text-white cursor-pointer">
-                    Cancel
-                </button>
-                <button type="button" onclick="savePersonalization()" class="px-5 py-2 rounded-full bg-amberwarm-500 hover:bg-amberwarm-400 text-pine-950 font-semibold text-xs shadow-lg cursor-pointer">
-                    Save &amp; Update Keepsake
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
         /* ==========================================================================
-           1. SYNCHRONOUS 680x680 ROMANTIC WINTER COUPLE ARTWORK CANVAS GENERATOR
-              Painted synchronously at t = 0 so puzzle tiles are NEVER blank/void!
+           1. STATE & BAKED PERSONAL LETTER FOR MY BEAUTIFUL UU
            ========================================================================== */
-        const MASTER_SOURCE_CANVAS = document.createElement('canvas');
-        MASTER_SOURCE_CANVAS.width = 680;
-        MASTER_SOURCE_CANVAS.height = 680;
-
-        function paintDefaultCoupleSceneOntoCanvas(targetCanvas) {
-            const w = targetCanvas.width;
-            const h = targetCanvas.height;
-            const ctx = targetCanvas.getContext('2d');
-
-            // Midnight-emerald & warm golden winter twilight sky
-            const sky = ctx.createLinearGradient(0, 0, 0, h);
-            sky.addColorStop(0, '#091b16');
-            sky.addColorStop(0.55, '#16382c');
-            sky.addColorStop(1, '#2b1b17');
-            ctx.fillStyle = sky;
-            ctx.fillRect(0, 0, w, h);
-
-            // Warm golden moon & bokeh halo behind the couple
-            const moonGlow = ctx.createRadialGradient(340, 275, 22, 340, 275, 275);
-            moonGlow.addColorStop(0, 'rgba(255, 245, 214, 0.94)');
-            moonGlow.addColorStop(0.24, 'rgba(245, 200, 105, 0.58)');
-            moonGlow.addColorStop(0.62, 'rgba(212, 148, 53, 0.18)');
-            moonGlow.addColorStop(1, 'rgba(14, 34, 27, 0)');
-            ctx.fillStyle = moonGlow;
-            ctx.fillRect(0, 0, w, h);
-
-            // Glowing Crescent Moon in upper right sky
-            ctx.save();
-            ctx.fillStyle = '#fff6d6';
-            ctx.shadowColor = 'rgba(251, 226, 156, 0.8)';
-            ctx.shadowBlur = 18;
-            ctx.beginPath();
-            ctx.arc(540, 115, 28, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.globalCompositeOperation = 'destination-out';
-            ctx.beginPath();
-            ctx.arc(552, 108, 24, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-
-            // Distant snow-draped pine silhouettes
-            ctx.fillStyle = '#0b221a';
-            [62, 138, 542, 615].forEach((tx, idx) => {
-                const treeH = idx % 2 === 0 ? 210 : 175;
-                ctx.beginPath();
-                ctx.moveTo(tx, 495 - treeH);
-                ctx.lineTo(tx - 55, 495);
-                ctx.lineTo(tx + 55, 495);
-                ctx.closePath();
-                ctx.fill();
-            });
-
-            // Warm overhead festoon string lights arcing across the top
-            ctx.strokeStyle = 'rgba(245, 200, 105, 0.45)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(0, 75);
-            ctx.quadraticCurveTo(340, 155, 680, 75);
-            ctx.stroke();
-
-            for (let i = 1; i <= 11; i++) {
-                const t = i / 12;
-                const bx = t * 680;
-                const by = (1 - t) * (1 - t) * 75 + 2 * (1 - t) * t * 155 + t * t * 75;
-                ctx.fillStyle = 'rgba(255, 246, 207, 0.92)';
-                ctx.beginPath();
-                ctx.arc(bx, by + 4, 4.2, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Twinkling stars & falling snow specks
-            for (let i = 0; i < 85; i++) {
-                const sx = (i * 197) % w;
-                const sy = (i * 131) % 490;
-                const sr = (i % 3 === 0) ? 2.5 : 1.5;
-                ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 248, 225, 0.85)' : 'rgba(245, 200, 105, 0.72)';
-                ctx.beginPath();
-                ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Soft snowy hill foreground
-            const snowHill = ctx.createLinearGradient(0, 465, 0, h);
-            snowHill.addColorStop(0, '#ebe2d3');
-            snowHill.addColorStop(1, '#b8ab96');
-            ctx.fillStyle = snowHill;
-            ctx.beginPath();
-            ctx.moveTo(0, 498);
-            ctx.quadraticCurveTo(340, 448, 680, 502);
-            ctx.lineTo(680, 680);
-            ctx.lineTo(0, 680);
-            ctx.closePath();
-            ctx.fill();
-
-            // Romantic Couple Silhouettes Standing Close Together Under Starlight
-            ctx.fillStyle = '#140c0e';
-            // Left figure (Him)
-            ctx.beginPath();
-            ctx.arc(298, 318, 29, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(244, 506);
-            ctx.quadraticCurveTo(250, 365, 296, 355);
-            ctx.quadraticCurveTo(336, 362, 346, 506);
-            ctx.closePath();
-            ctx.fill();
-
-            // Right figure (Her, leaning gently toward him)
-            ctx.beginPath();
-            ctx.arc(372, 335, 26.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(326, 506);
-            ctx.quadraticCurveTo(334, 378, 372, 370);
-            ctx.quadraticCurveTo(414, 378, 426, 506);
-            ctx.closePath();
-            ctx.fill();
-
-            // Flowing Crimson Scarf Around Her
-            ctx.strokeStyle = '#9c1f30';
-            ctx.lineWidth = 11;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(350, 368);
-            ctx.quadraticCurveTo(374, 376, 395, 366);
-            ctx.moveTo(388, 370);
-            ctx.quadraticCurveTo(412, 402, 420, 432);
-            ctx.stroke();
-
-            // Warm Golden Heart Sparkle Above Them
-            ctx.fillStyle = '#f5c869';
-            ctx.font = '32px Georgia, serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('♥', 336, 264);
-
-            // Ornamental Gold Border Frame Inside Artwork
-            ctx.strokeStyle = 'rgba(245, 200, 105, 0.6)';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(20, 20, w - 40, h - 40);
-        }
-
-        // Paint default artwork immediately at t = 0
-        paintDefaultCoupleSceneOntoCanvas(MASTER_SOURCE_CANVAS);
-
-        function syncFullPhotoCanvas() {
-            const fullCanvas = document.getElementById('fullPhotoCanvas');
-            if (!fullCanvas) return;
-            const ctx = fullCanvas.getContext('2d');
-            ctx.clearRect(0, 0, fullCanvas.width, fullCanvas.height);
-            ctx.drawImage(MASTER_SOURCE_CANVAS, 0, 0, fullCanvas.width, fullCanvas.height);
-        }
-
-        function loadCustomDataUrlIntoMasterCanvas(dataUrl, onReady) {
-            if (!dataUrl) {
-                paintDefaultCoupleSceneOntoCanvas(MASTER_SOURCE_CANVAS);
-                syncFullPhotoCanvas();
-                if (onReady) onReady();
-                return;
-            }
-            const img = new Image();
-            img.onload = () => {
-                const ctx = MASTER_SOURCE_CANVAS.getContext('2d');
-                const size = MASTER_SOURCE_CANVAS.width;
-                const minSide = Math.min(img.width, img.height);
-                const sx = (img.width - minSide) / 2;
-                const sy = (img.height - minSide) / 2;
-                ctx.clearRect(0, 0, size, size);
-                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-                syncFullPhotoCanvas();
-                if (onReady) onReady();
-            };
-            img.onerror = () => {
-                paintDefaultCoupleSceneOntoCanvas(MASTER_SOURCE_CANVAS);
-                syncFullPhotoCanvas();
-                if (onReady) onReady();
-            };
-            img.src = dataUrl;
-        }
-
-        /* ==========================================================================
-           2. STATE MANAGEMENT & LOCAL STORAGE PERSISTENCE
-           ========================================================================== */
-        const STORAGE_KEY = 'christmas_keepsake_live_letter_v2';
+        const REPLY_STORAGE_KEY = 'dec30_uu_keepsake_reply_v1';
 
         const state = {
-            herName: 'My Love',
-            hisName: 'Forever Yours',
-            salutation: 'My Dearest Love,',
+            herName: 'My Beautiful UU',
+            hisName: 'kerolos',
+            salutation: 'MY dearest UU',
             letterBody:
-                "Every winter feels warmer simply because I get to walk through it with you.\n\n" +
-                "Out of every moment this year, my favorites are the quiet ones—your laugh lighting up the room, the way your hand fits in mine, and how effortless everything feels when we are together.\n\n" +
-                "May this Christmas wrap you in all the warmth, magic, and joy you bring into my life every single day. Here is to our memories behind us and every winter ahead.",
-            gridSize: 3,
-            giftMode: false,
-            customPhotoDataUrl: '',
-            tiles: [],
-            moves: 0,
-            isSolved: false,
+                "I feel very lucky to have u in my life and Out of every moment this year my favorites are the ones spent with u, the way u light up my world , your sense of humor and sweet personality, and how effortless everything feels around you.\n\n" +
+                "<<You are truly exceptional>>\n\n" +
+                "May the new year bring your life joy and happiness every single day and achieve what u wish",
+            tankFill: 0,
+            lastTapTime: 0,
+            isTankFull: false,
             letterOpened: false,
             pinnedReply: ''
         };
 
-        function loadSavedState() {
+        function loadSavedReply() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const saved = JSON.parse(raw);
-                if (saved.herName) state.herName = saved.herName;
-                if (saved.hisName) state.hisName = saved.hisName;
-                if (saved.salutation) state.salutation = saved.salutation;
-                if (saved.letterBody) state.letterBody = saved.letterBody;
-                if (saved.gridSize === 3 || saved.gridSize === 4) state.gridSize = saved.gridSize;
-                if (typeof saved.giftMode === 'boolean') state.giftMode = saved.giftMode;
-                if (typeof saved.customPhotoDataUrl === 'string') state.customPhotoDataUrl = saved.customPhotoDataUrl;
-                if (typeof saved.pinnedReply === 'string') state.pinnedReply = saved.pinnedReply;
+                const saved = localStorage.getItem(REPLY_STORAGE_KEY);
+                if (saved) state.pinnedReply = saved;
             } catch (e) {
-                // Ignore storage errors
+                // Ignore storage restrictions
             }
-        }
-
-        function persistState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    herName: state.herName,
-                    hisName: state.hisName,
-                    salutation: state.salutation,
-                    letterBody: state.letterBody,
-                    gridSize: state.gridSize,
-                    giftMode: state.giftMode,
-                    customPhotoDataUrl: state.customPhotoDataUrl,
-                    pinnedReply: state.pinnedReply
-                }));
-            } catch (e) {
-                // Ignore quota errors
-            }
-        }
-
-        function syncUIWithState() {
-            document.getElementById('headerHerName').textContent = state.herName;
-
-            const pBtn = document.getElementById('personalizeBtn');
-            const solveBtn = document.getElementById('solveBtn');
-            if (state.giftMode) {
-                pBtn.classList.add('hidden');
-                if (solveBtn) solveBtn.classList.add('hidden');
-            } else {
-                pBtn.classList.remove('hidden');
-                if (solveBtn) solveBtn.classList.remove('hidden');
-            }
-
             renderSavedReply();
         }
 
+        function persistSavedReply() {
+            try {
+                localStorage.setItem(REPLY_STORAGE_KEY, state.pinnedReply || '');
+            } catch (e) {
+                // Ignore storage restrictions
+            }
+        }
+
         /* ==========================================================================
-           3. SLIDING PHOTO PUZZLE ENGINE (SYNCHRONOUS CANVAS TILE SLICING)
+           2. BABA NOEL & FAST-TAP GIFT MAGIC TANK ENGINE
            ========================================================================== */
-        function syncViewportPixelSize() {
-            const vp = document.getElementById('puzzleViewport');
-            if (!vp) return;
-            const side = window.innerWidth >= 640
-                ? 340
-                : Math.max(240, Math.min(Math.floor(window.innerWidth * 0.82), 330));
-            vp.style.width = `${side}px`;
-            vp.style.height = `${side}px`;
-        }
+        const TANK_GAIN_PER_TAP = 13.5;
+        const TANK_DRAIN_PER_SEC = 14.5;
+        const TANK_GRACE_MS = 380;
+        let lastTankFrameTime = performance.now();
 
-        function initPuzzle() {
-            syncViewportPixelSize();
-            syncFullPhotoCanvas();
-            stopLiveLetterWriting();
+        function updateMagicTankVisuals() {
+            const pct = Math.max(0, Math.min(100, Math.round(state.tankFill)));
+            const fillEl = document.getElementById('tankLiquidFill');
+            const pctEl = document.getElementById('tankPercentLabel');
+            const heartEl = document.getElementById('tankCenterHeart');
 
-            const n = state.gridSize;
-            const total = n * n;
-            state.tiles = Array.from({ length: total }, (_, i) => i);
-            state.moves = 0;
-            state.isSolved = false;
-            state.letterOpened = false;
+            if (fillEl) fillEl.style.height = `${state.tankFill}%`;
+            if (pctEl) pctEl.textContent = `${pct}%`;
 
-            document.getElementById('moveCounter').textContent = '0';
-            document.getElementById('keepsakeFrame').classList.remove('solved-glow');
-            document.getElementById('fullPhotoCanvas').classList.add('opacity-0');
-            document.getElementById('puzzleGrid').classList.remove('opacity-0', 'pointer-events-none');
-            document.getElementById('solvedCaptionBadge').classList.add('opacity-0');
-            document.getElementById('puzzleControls').classList.remove('hidden');
-            document.getElementById('letterAndReplySection').classList.add('hidden');
-            document.getElementById('letterAndReplySection').classList.remove('flex');
-            document.getElementById('stageInstruction').textContent =
-                'Piece our memory back together to light up the tree and unseal your Christmas letter.';
-
-            // Perform 60 valid random moves from solved state (guaranteeing 100% solvability & scrambled start)
-            let emptyIdx = total - 1;
-            let lastEmptyIdx = -1;
-            for (let step = 0; step < 60; step++) {
-                const neighbors = getAdjacentIndices(emptyIdx, n).filter(idx => idx !== lastEmptyIdx);
-                const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
-                [state.tiles[emptyIdx], state.tiles[pick]] = [state.tiles[pick], state.tiles[emptyIdx]];
-                lastEmptyIdx = emptyIdx;
-                emptyIdx = pick;
+            if (heartEl) {
+                const scale = 1 + (state.tankFill / 100) * 0.25;
+                heartEl.style.transform = `scale(${scale.toFixed(2)})`;
+                if (pct >= 70) {
+                    heartEl.classList.add('text-amberwarm-300', 'border-amberwarm-300');
+                } else {
+                    heartEl.classList.remove('text-amberwarm-300', 'border-amberwarm-300');
+                }
             }
 
-            // Ensure at least a few tiles are out of place
-            if (isTilesSolved()) {
-                const neighbors = getAdjacentIndices(emptyIdx, n);
-                const pick = neighbors[0];
-                [state.tiles[emptyIdx], state.tiles[pick]] = [state.tiles[pick], state.tiles[emptyIdx]];
-            }
-
-            renderPuzzleGrid();
             updateTreeLightsProgress();
         }
 
-        function shufflePuzzle() {
-            playTileClick();
-            initPuzzle();
-        }
+        function updateBabaNoelSpeech(isDraining = false) {
+            const speechEl = document.getElementById('babaSpeechText');
+            const avatarEl = document.getElementById('babaNoelAvatar');
+            if (!speechEl || !avatarEl) return;
 
-        function getAdjacentIndices(idx, n) {
-            const row = Math.floor(idx / n);
-            const col = idx % n;
-            const list = [];
-            if (row > 0) list.push(idx - n);
-            if (row < n - 1) list.push(idx + n);
-            if (col > 0) list.push(idx - 1);
-            if (col < n - 1) list.push(idx + 1);
-            return list;
-        }
-
-        function isTilesSolved() {
-            for (let i = 0; i < state.tiles.length; i++) {
-                if (state.tiles[i] !== i) return false;
+            if (state.isTankFull) {
+                speechEl.textContent = 'Woohoo! You did it, UU! Unsealing your letter now... 🎉❤️';
+                avatarEl.classList.remove('baba-bob');
+                avatarEl.classList.add('baba-cheer');
+                return;
             }
-            return true;
-        }
 
-        function renderPuzzleGrid(newlyLockedTileVal = -1) {
-            const grid = document.getElementById('puzzleGrid');
-            const n = state.gridSize;
-            const emptyVal = n * n - 1;
-            const srcSize = MASTER_SOURCE_CANVAS.width;
-            const sliceSize = srcSize / n;
+            if (isDraining && state.tankFill > 8) {
+                speechEl.textContent = 'Hurry UU! The magic is slipping down—tap fast! ⏳🎅';
+                return;
+            }
 
-            grid.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
-            grid.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
-            grid.innerHTML = '';
-
-            state.tiles.forEach((tileVal, boardIdx) => {
-                if (tileVal === emptyVal) {
-                    const emptySlot = document.createElement('div');
-                    emptySlot.className = 'rounded-md bg-pine-950/75 border border-amberwarm-400/15';
-                    grid.appendChild(emptySlot);
-                    return;
-                }
-
-                const origRow = Math.floor(tileVal / n);
-                const origCol = tileVal % n;
-                const isCorrectSpot = tileVal === boardIdx;
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.setAttribute('aria-label', `Puzzle tile ${tileVal + 1}`);
-                btn.className =
-                    'puzzle-tile cursor-pointer focus:outline-none ' +
-                    (isCorrectSpot ? 'puzzle-tile-locked ' : '') +
-                    (tileVal === newlyLockedTileVal ? 'tile-just-locked ' : '');
-
-                // Synchronously slice this tile from MASTER_SOURCE_CANVAS onto its own crisp <canvas>
-                const tileCanvas = document.createElement('canvas');
-                tileCanvas.width = Math.round(sliceSize);
-                tileCanvas.height = Math.round(sliceSize);
-                const tCtx = tileCanvas.getContext('2d');
-                tCtx.drawImage(
-                    MASTER_SOURCE_CANVAS,
-                    origCol * sliceSize,
-                    origRow * sliceSize,
-                    sliceSize,
-                    sliceSize,
-                    0,
-                    0,
-                    tileCanvas.width,
-                    tileCanvas.height
-                );
-
-                btn.appendChild(tileCanvas);
-                btn.addEventListener('click', () => handleTileMove(boardIdx));
-                grid.appendChild(btn);
-            });
-        }
-
-        function handleTileMove(clickedIdx) {
-            if (state.isSolved) return;
-
-            const n = state.gridSize;
-            const emptyVal = n * n - 1;
-            const emptyIdx = state.tiles.indexOf(emptyVal);
-            const neighbors = getAdjacentIndices(emptyIdx, n);
-
-            if (!neighbors.includes(clickedIdx)) return;
-
-            const movedTileVal = state.tiles[clickedIdx];
-            [state.tiles[emptyIdx], state.tiles[clickedIdx]] = [state.tiles[clickedIdx], state.tiles[emptyIdx]];
-            state.moves++;
-            document.getElementById('moveCounter').textContent = String(state.moves);
-
-            const lockedIntoPlace = movedTileVal === emptyIdx;
-            if (lockedIntoPlace) {
-                playTileLockSound();
+            if (state.tankFill === 0) {
+                speechEl.textContent = 'Tap the button fast, UU! Fill the magic tank to unlock your gift! 🎅✨';
+            } else if (state.tankFill < 40) {
+                speechEl.textContent = "That's it! Keep tapping fast before the magic cools down! ⚡";
+            } else if (state.tankFill < 75) {
+                speechEl.textContent = 'So close! The tree lights are glowing brighter—faster! 🎄🔥';
             } else {
-                playTileClick();
+                speechEl.textContent = 'Almost at 100%! Give it one final burst of taps! ✨❤️';
             }
+        }
 
-            renderPuzzleGrid(lockedIntoPlace ? movedTileVal : -1);
-            updateTreeLightsProgress();
+        function handleTankTap(event) {
+            if (state.isTankFull) return;
 
-            if (lockedIntoPlace) {
-                const tilesEls = document.getElementById('puzzleGrid').children;
-                if (tilesEls[emptyIdx]) {
-                    const r = tilesEls[emptyIdx].getBoundingClientRect();
-                    spawnSparkleBurst(r.left + r.width / 2, r.top + r.height / 2, 10, false);
+            const now = performance.now();
+            state.lastTapTime = now;
+            state.tankFill = Math.min(100, state.tankFill + TANK_GAIN_PER_TAP);
+
+            // Play ascending chime pitch as tank fills
+            const pitch = 523.25 + (state.tankFill / 100) * 523.25;
+            playTankTapChime(pitch);
+
+            // Sparkle burst at tap location or tank center
+            const btn = document.getElementById('fillTankBtn');
+            const rect = btn ? btn.getBoundingClientRect() : null;
+            const cx = (event && event.clientX) ? event.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
+            const cy = (event && event.clientY) ? event.clientY : (rect ? rect.top : window.innerHeight / 2);
+            spawnSparkleBurst(cx, cy, 8, false);
+
+            updateMagicTankVisuals();
+            updateBabaNoelSpeech(false);
+
+            if (state.tankFill >= 100) {
+                onMagicTankCompleted();
+            }
+        }
+
+        function animateMagicTankLoop(now) {
+            const dt = Math.min(0.1, (now - lastTankFrameTime) / 1000);
+            lastTankFrameTime = now;
+
+            if (!state.isTankFull && state.tankFill > 0) {
+                const elapsedSinceTap = now - state.lastTapTime;
+                if (elapsedSinceTap > TANK_GRACE_MS) {
+                    state.tankFill = Math.max(0, state.tankFill - TANK_DRAIN_PER_SEC * dt);
+                    updateMagicTankVisuals();
+                    if (elapsedSinceTap > TANK_GRACE_MS + 350) {
+                        updateBabaNoelSpeech(true);
+                    }
                 }
             }
 
-            if (isTilesSolved()) {
-                onPuzzleSolved();
-            }
+            requestAnimationFrame(animateMagicTankLoop);
         }
 
-        // Keyboard Arrow Support
-        window.addEventListener('keydown', (e) => {
-            if (state.isSolved) return;
-            const tag = document.activeElement && document.activeElement.tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        function onMagicTankCompleted() {
+            if (state.isTankFull) return;
+            state.isTankFull = true;
+            state.tankFill = 100;
 
-            const n = state.gridSize;
-            const emptyIdx = state.tiles.indexOf(n * n - 1);
-            const row = Math.floor(emptyIdx / n);
-            const col = emptyIdx % n;
-            let targetIdx = -1;
-
-            if (e.key === 'ArrowUp' && row < n - 1) targetIdx = emptyIdx + n;
-            else if (e.key === 'ArrowDown' && row > 0) targetIdx = emptyIdx - n;
-            else if (e.key === 'ArrowLeft' && col < n - 1) targetIdx = emptyIdx + 1;
-            else if (e.key === 'ArrowRight' && col > 0) targetIdx = emptyIdx - 1;
-
-            if (targetIdx !== -1) {
-                e.preventDefault();
-                handleTileMove(targetIdx);
-            }
-        });
-
-        function startPeek() {
-            if (state.isSolved) return;
-            document.getElementById('fullPhotoCanvas').classList.remove('opacity-0');
-        }
-        function endPeek() {
-            if (state.isSolved) return;
-            document.getElementById('fullPhotoCanvas').classList.add('opacity-0');
-        }
-
-        function autoCompletePuzzle() {
-            if (state.isSolved) return;
-            const total = state.gridSize * state.gridSize;
-            state.tiles = Array.from({ length: total }, (_, i) => i);
-            renderPuzzleGrid();
-            updateTreeLightsProgress();
-            onPuzzleSolved();
-        }
-
-        function onPuzzleSolved() {
-            if (state.isSolved) return;
-            state.isSolved = true;
-
+            updateMagicTankVisuals();
+            updateBabaNoelSpeech(false);
             playCelebrationArpeggio();
-            updateTreeLightsProgress();
 
-            // Reveal unbroken photo & trigger glass sheen sweep
-            document.getElementById('keepsakeFrame').classList.add('solved-glow');
-            document.getElementById('fullPhotoCanvas').classList.remove('opacity-0');
-            document.getElementById('puzzleGrid').classList.add('opacity-0', 'pointer-events-none');
-            document.getElementById('solvedCaptionBadge').classList.remove('opacity-0');
-            document.getElementById('puzzleControls').classList.add('hidden');
+            const btn = document.getElementById('fillTankBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.remove('tap-cta-pulse');
+                btn.innerHTML = '<i class="fa-solid fa-sparkles text-amberwarm-400 mr-2"></i>Magic Unlocked! ✨';
+            }
 
-            const sheen = document.getElementById('solveSheenBar');
-            sheen.classList.remove('glass-sheen-active');
-            void sheen.offsetWidth;
-            sheen.classList.add('glass-sheen-active');
-
-            // Celebratory golden wave on the Christmas tree
+            // Celebratory golden wave across the Christmas tree
             const treeWrap = document.getElementById('christmasTreeWrapper');
             treeWrap.classList.remove('tree-celebrate-wave');
             void treeWrap.offsetWidth;
             treeWrap.classList.add('tree-celebrate-wave');
 
-            const frameRect = document.getElementById('keepsakeFrame').getBoundingClientRect();
-            spawnSparkleBurst(frameRect.left + frameRect.width / 2, frameRect.top + frameRect.height / 2, 32, true);
+            const tankRect = document.getElementById('magicTankContainer').getBoundingClientRect();
+            spawnSparkleBurst(tankRect.left + tankRect.width / 2, tankRect.top + tankRect.height / 2, 34, true);
 
             if (typeof confetti === 'function') {
                 confetti({
-                    particleCount: 70,
-                    spread: 75,
+                    particleCount: 75,
+                    spread: 78,
                     origin: { y: 0.58 },
                     colors: ['#f5c869', '#fbe29c', '#8c1d2b', '#ffffff']
                 });
             }
 
             document.getElementById('stageInstruction').textContent =
-                'Merry Christmas, my love. Your letter is unsealing and being written just for you...';
+                'Merry Christmas, My Beautiful UU. Your letter is unsealing and being written just for you...';
 
-            // Automatically unfold and start live-writing the Christmas love letter after 900ms
             setTimeout(() => {
                 openAndLiveWriteLetter();
-            }, 900);
+            }, 850);
         }
 
         function openAndLiveWriteLetter() {
@@ -1407,6 +1011,10 @@
             state.letterOpened = true;
 
             playPaperUnfoldChime();
+
+            // Smoothly collapse tank card so the love letter takes center stage
+            const tankSection = document.getElementById('magicTankSection');
+            if (tankSection) tankSection.classList.add('hidden');
 
             const section = document.getElementById('letterAndReplySection');
             section.classList.remove('hidden');
@@ -1420,7 +1028,7 @@
         }
 
         /* ==========================================================================
-           4. DYNAMIC CHRISTMAS TREE FAIRY LIGHTS
+           3. DYNAMIC CHRISTMAS TREE FAIRY LIGHTS
            ========================================================================== */
         const fairyLightCoords = [
             { x: 250, y: 105 }, { x: 226, y: 132 }, { x: 274, y: 135 },
@@ -1461,44 +1069,31 @@
         }
 
         function updateTreeLightsProgress() {
-            const n = state.gridSize;
-            const totalPlayable = n * n - 1;
-            let lockedCount = 0;
-
-            if (state.isSolved) {
-                lockedCount = totalPlayable;
-            } else {
-                state.tiles.forEach((val, idx) => {
-                    if (val === idx && val !== totalPlayable) lockedCount++;
-                });
-            }
-
-            const ratio = totalPlayable > 0 ? lockedCount / totalPlayable : 0;
+            const ratio = state.isTankFull ? 1 : Math.max(0, Math.min(1, state.tankFill / 100));
             const bulbs = document.querySelectorAll('#treeFairyLightsGroup .fairy-bulb');
-            const litLimit = Math.max(5, Math.ceil(bulbs.length * (0.22 + ratio * 0.78)));
+            const litLimit = Math.max(6, Math.ceil(bulbs.length * (0.24 + ratio * 0.76)));
 
             bulbs.forEach((b, i) => {
-                b.style.opacity = (state.isSolved || i < litLimit) ? '1' : '0.28';
+                b.style.opacity = (state.isTankFull || i < litLimit) ? '1' : '0.3';
             });
 
-            document.getElementById('lockedCounter').textContent = `${lockedCount}/${totalPlayable}`;
             const label = document.getElementById('treeGlowLabel');
             const halo = document.getElementById('treeAmbientHalo');
 
-            if (state.isSolved) {
+            if (state.isTankFull) {
                 label.textContent = 'Tree Lights: Fully Radiant ✨';
                 halo.style.opacity = '1';
-            } else if (ratio >= 0.5) {
+            } else if (ratio >= 0.45) {
                 label.textContent = `Tree Lights: Glowing Bright (${Math.round(ratio * 100)}%)`;
-                halo.style.opacity = '0.75';
+                halo.style.opacity = '0.78';
             } else {
-                label.textContent = `Tree Lights: Warming Up (${lockedCount}/${totalPlayable} Locked)`;
+                label.textContent = 'Tree Lights: Warming Up (Tap Star for Sparkles)';
                 halo.style.opacity = '0.45';
             }
         }
 
         /* ==========================================================================
-           5. ZERO-REFLOW LIVE HANDWRITING ENGINE WITH GLIDING FOUNTAIN PEN NIB
+           4. ZERO-REFLOW LIVE HANDWRITING ENGINE WITH GLIDING FOUNTAIN PEN NIB
            ========================================================================== */
         let liveWriteTimer = null;
         let isCurrentlyWriting = false;
@@ -1548,19 +1143,17 @@
         function buildZeroReflowParchment() {
             const salEl = document.getElementById('liveSalutation');
             const bodyContainer = document.getElementById('liveBodyContainer');
-            const signOffEl = document.getElementById('liveSignOff');
             const sigEl = document.getElementById('liveSignature');
             const flourishPath = document.getElementById('signatureFlourishPath');
 
             salEl.innerHTML = '';
             bodyContainer.innerHTML = '';
-            signOffEl.innerHTML = '';
             sigEl.innerHTML = '';
             flourishPath.classList.remove('drawn');
 
             const queue = [];
 
-            const salText = state.salutation.trim() || 'My Dearest Love,';
+            const salText = state.salutation.trim() || 'MY dearest UU';
             queue.push(...populateZeroReflowText(salEl, salText, 'salutation'));
 
             const paragraphs = (state.letterBody.trim() || 'Merry Christmas, my love.')
@@ -1570,13 +1163,14 @@
 
             paragraphs.forEach((paraText, idx) => {
                 const p = document.createElement('p');
+                if (/^<<.*>>$/.test(paraText)) {
+                    p.className = 'letter-highlight-line text-center font-display italic font-semibold text-crimson-800 tracking-wide py-1';
+                }
                 bodyContainer.appendChild(p);
                 queue.push(...populateZeroReflowText(p, paraText, `body_${idx}`));
             });
 
-            queue.push(...populateZeroReflowText(signOffEl, 'With all my love,', 'signoff'));
-
-            const sigText = state.hisName.trim() || 'Forever Yours';
+            const sigText = state.hisName.trim() || 'kerolos';
             queue.push(...populateZeroReflowText(sigEl, sigText, 'signature'));
 
             return queue;
@@ -1692,14 +1286,14 @@
         }
 
         /* ==========================================================================
-           6. OPTIONAL REPLY NOTE HANDLERS
+           5. OPTIONAL REPLY NOTE HANDLERS
            ========================================================================== */
         function appendMoodChip(phrase) {
             const input = document.getElementById('herReplyInput');
             const current = input.value.trim();
             input.value = current ? `${current} ${phrase}` : phrase;
             input.focus();
-            playTileClick();
+            playSoftChimeClick();
         }
 
         function showReplyToast(msg) {
@@ -1717,15 +1311,16 @@
                 return;
             }
             state.pinnedReply = text;
-            persistState();
+            persistSavedReply();
             renderSavedReply();
-            playTileLockSound();
+            playSoftChimeClick();
             showReplyToast('Your note is saved to this keepsake ❤️');
         }
 
         function renderSavedReply() {
             const card = document.getElementById('pinnedReplyCard');
             const textEl = document.getElementById('pinnedReplyText');
+            if (!card || !textEl) return;
             if (state.pinnedReply) {
                 textEl.textContent = state.pinnedReply;
                 card.classList.remove('hidden');
@@ -1736,7 +1331,7 @@
 
         function clearPinnedReply() {
             state.pinnedReply = '';
-            persistState();
+            persistSavedReply();
             renderSavedReply();
         }
 
@@ -1755,7 +1350,7 @@
             try {
                 document.execCommand('copy');
                 showReplyToast('Copied to clipboard—ready to paste back! ✨');
-                playTileLockSound();
+                playSoftChimeClick();
             } catch (e) {
                 showReplyToast('Select your note text to copy.');
             }
@@ -1763,109 +1358,7 @@
         }
 
         /* ==========================================================================
-           7. DISCREET PERSONALIZE STUDIO MODAL & PHOTO SQUARE AUTO-CROPPER
-           ========================================================================== */
-        let pendingCustomPhotoDataUrl = '';
-
-        function openPersonalizeModal() {
-            pendingCustomPhotoDataUrl = state.customPhotoDataUrl;
-
-            document.getElementById('settingsPhotoPreview').src = MASTER_SOURCE_CANVAS.toDataURL('image/png');
-            document.getElementById('inputHerName').value = state.herName;
-            document.getElementById('inputHisName').value = state.hisName;
-            document.getElementById('inputSalutation').value = state.salutation;
-            document.getElementById('inputLetterBody').value = state.letterBody;
-            document.getElementById('inputGridSize').value = String(state.gridSize);
-            document.getElementById('inputGiftMode').checked = state.giftMode;
-
-            const modal = document.getElementById('personalizeModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closePersonalizeModal() {
-            const modal = document.getElementById('personalizeModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function resetDefaultIllustration() {
-            pendingCustomPhotoDataUrl = '';
-            const tempCanvas = document.createElement('canvas');
-            tempCanvas.width = 680;
-            tempCanvas.height = 680;
-            paintDefaultCoupleSceneOntoCanvas(tempCanvas);
-            document.getElementById('settingsPhotoPreview').src = tempCanvas.toDataURL('image/png');
-        }
-
-        function handlePhotoUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const img = new Image();
-                img.onload = function () {
-                    const size = 680;
-                    const canvas = document.createElement('canvas');
-                    canvas.width = size;
-                    canvas.height = size;
-                    const ctx = canvas.getContext('2d');
-
-                    const minSide = Math.min(img.width, img.height);
-                    const sx = (img.width - minSide) / 2;
-                    const sy = (img.height - minSide) / 2;
-
-                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-                    pendingCustomPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.88);
-                    document.getElementById('settingsPhotoPreview').src = pendingCustomPhotoDataUrl;
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function savePersonalization() {
-            state.herName = document.getElementById('inputHerName').value.trim() || 'My Love';
-            state.hisName = document.getElementById('inputHisName').value.trim() || 'Forever Yours';
-            state.salutation = document.getElementById('inputSalutation').value.trim() || 'My Dearest Love,';
-            state.letterBody = document.getElementById('inputLetterBody').value.trim() || state.letterBody;
-            state.gridSize = parseInt(document.getElementById('inputGridSize').value, 10) === 4 ? 4 : 3;
-            state.giftMode = document.getElementById('inputGiftMode').checked;
-            state.customPhotoDataUrl = pendingCustomPhotoDataUrl;
-
-            persistState();
-            syncUIWithState();
-            closePersonalizeModal();
-
-            loadCustomDataUrlIntoMasterCanvas(state.customPhotoDataUrl, () => {
-                if (state.letterOpened) {
-                    syncFullPhotoCanvas();
-                    startLiveLetterWriting();
-                } else {
-                    initPuzzle();
-                }
-            });
-        }
-
-        // Triple-click the header title to unlock Personalize drawer when Gift Mode is active
-        let titleClickCount = 0;
-        let titleClickTimer = null;
-        document.getElementById('headerTitleTrigger').addEventListener('click', () => {
-            titleClickCount++;
-            clearTimeout(titleClickTimer);
-            titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 600);
-            if (titleClickCount >= 3) {
-                titleClickCount = 0;
-                state.giftMode = false;
-                persistState();
-                syncUIWithState();
-                openPersonalizeModal();
-            }
-        });
-
-        /* ==========================================================================
-           8. CRYSTAL-CLEAR WEB AUDIO MUSIC-BOX ENGINE + GIFT INTRO OVERLAY
+           6. CRYSTAL-CLEAR WEB AUDIO MUSIC-BOX ENGINE + GIFT INTRO OVERLAY
            ========================================================================== */
         let audioCtx = null;
         let masterGain = null;
@@ -1878,7 +1371,6 @@
 
         // Holiday Music-Box Medley: We Wish You a Merry Christmas + Silent Night + Jingle Bells
         const holidayMelody = [
-            // We Wish You a Merry Christmas
             { f: 392.00, d: 420 }, { f: 523.25, d: 420 }, { f: 523.25, d: 215 }, { f: 587.33, d: 215 }, { f: 523.25, d: 215 }, { f: 493.88, d: 215 },
             { f: 440.00, d: 420 }, { f: 440.00, d: 420 }, { f: 440.00, d: 420 },
             { f: 587.33, d: 420 }, { f: 587.33, d: 215 }, { f: 659.25, d: 215 }, { f: 587.33, d: 215 }, { f: 523.25, d: 215 },
@@ -1886,12 +1378,10 @@
             { f: 659.25, d: 420 }, { f: 659.25, d: 215 }, { f: 698.46, d: 215 }, { f: 659.25, d: 215 }, { f: 587.33, d: 215 },
             { f: 523.25, d: 420 }, { f: 440.00, d: 420 }, { f: 392.00, d: 215 }, { f: 392.00, d: 215 },
             { f: 440.00, d: 420 }, { f: 587.33, d: 420 }, { f: 493.88, d: 420 }, { f: 523.25, d: 1100 },
-            // Silent Night
             { f: 392.00, d: 620 }, { f: 440.00, d: 240 }, { f: 392.00, d: 520 }, { f: 329.63, d: 1000 },
             { f: 392.00, d: 620 }, { f: 440.00, d: 240 }, { f: 392.00, d: 520 }, { f: 329.63, d: 1000 },
             { f: 587.33, d: 780 }, { f: 587.33, d: 400 }, { f: 493.88, d: 1020 },
             { f: 523.25, d: 780 }, { f: 523.25, d: 400 }, { f: 392.00, d: 1100 },
-            // Jingle Bells
             { f: 659.25, d: 260 }, { f: 659.25, d: 260 }, { f: 659.25, d: 520 },
             { f: 659.25, d: 260 }, { f: 659.25, d: 260 }, { f: 659.25, d: 520 },
             { f: 659.25, d: 260 }, { f: 783.99, d: 260 }, { f: 523.25, d: 380 }, { f: 587.33, d: 160 }, { f: 659.25, d: 1050 }
@@ -2024,7 +1514,6 @@
 
             if (audioCtx) {
                 audioCtx.resume().then(() => {
-                    // Warm harp shimmer chord on gift opening
                     [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
                         setTimeout(() => playMusicBoxBell(freq, 1.6, 0.13, sfxBus), i * 85);
                     });
@@ -2049,29 +1538,14 @@
             return audioCtx.state === 'running';
         }
 
-        function playTileClick() {
+        function playTankTapChime(freq) {
             if (!isMusicOn || !ensureAudioReady()) return;
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(420, now);
-            osc.frequency.exponentialRampToValueAtTime(240, now + 0.075);
-
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.09, now + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
-
-            osc.connect(gain);
-            gain.connect(sfxBus);
-            osc.start(now);
-            osc.stop(now + 0.1);
+            playMusicBoxBell(freq, 0.45, 0.1, sfxBus);
         }
 
-        function playTileLockSound() {
+        function playSoftChimeClick() {
             if (!isMusicOn || !ensureAudioReady()) return;
-            playMusicBoxBell(783.99, 0.85, 0.14, sfxBus);
-            setTimeout(() => playMusicBoxBell(1046.50, 1.05, 0.12, sfxBus), 75);
+            playMusicBoxBell(783.99, 0.7, 0.11, sfxBus);
         }
 
         function playCelebrationArpeggio() {
@@ -2139,7 +1613,7 @@
         });
 
         /* ==========================================================================
-           9. CURSOR/TOUCH STARDUST TRAIL, STAR CASCADE & PARALLAX SNOW
+           7. CURSOR/TOUCH STARDUST TRAIL, STAR CASCADE & PARALLAX SNOW
            ========================================================================== */
         const fxCanvas = document.getElementById('fxCanvas');
         const fxCtx = fxCanvas.getContext('2d');
@@ -2295,11 +1769,10 @@
         window.addEventListener('resize', () => {
             setupSnow();
             setupFxCanvas();
-            syncViewportPixelSize();
         });
 
         /* ==========================================================================
-           10. INITIALIZATION ON LOAD
+           8. INITIALIZATION ON LOAD
            ========================================================================== */
         function bootChristmasKeepsake() {
             if (window._keepsakeBooted) return;
@@ -2310,17 +1783,19 @@
             setupFxCanvas();
             animateFx();
             buildTreeFairyLights();
-            loadSavedState();
-            syncUIWithState();
+            loadSavedReply();
+            updateMagicTankVisuals();
+            updateBabaNoelSpeech(false);
 
-            // Load custom photo if saved, otherwise initialize puzzle immediately with synchronous canvas artwork
-            if (state.customPhotoDataUrl) {
-                loadCustomDataUrlIntoMasterCanvas(state.customPhotoDataUrl, () => {
-                    initPuzzle();
+            const fillBtn = document.getElementById('fillTankBtn');
+            if (fillBtn) {
+                fillBtn.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    handleTankTap(e);
                 });
-            } else {
-                initPuzzle();
             }
+
+            requestAnimationFrame(animateMagicTankLoop);
 
             // Attempt immediate autoplay; if allowed, auto-dismiss the intro overlay immediately
             updateMusicButtonUI();
@@ -2336,7 +1811,7 @@
                             if (isMusicOn && !isMelodyLoopRunning) scheduleMelodyStep();
                         }
                     }).catch(() => {
-                        // Browser requires user gesture; Gift Intro Overlay stays ready for her single tap!
+                        // Browser requires user gesture; Gift Intro Overlay stays ready for her single tap
                     });
                 }
             }
