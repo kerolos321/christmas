@@ -105,6 +105,114 @@
             }
         }
 
+        /* Baba Noel Full-Body Character Perched Above the Tree */
+        #treeBabaPerch {
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.is-playing #treeBabaPerch {
+            width: 175px;
+            margin-bottom: -0.35rem;
+        }
+
+        @media (min-width: 640px) {
+            body.is-playing #treeBabaPerch {
+                width: 245px;
+                margin-bottom: -0.25rem;
+            }
+        }
+
+        body.is-playing #babaNoelAvatar {
+            width: 3.3rem;
+            height: 4rem;
+        }
+
+        @media (min-width: 640px) {
+            body.is-playing #babaNoelAvatar {
+                width: 5.2rem;
+                height: 6.2rem;
+            }
+        }
+
+        /* Full-Body Baba Noel Animations (Idle Bounce, Hop, Panic Jump & Triumphant Slip Leap) */
+        @keyframes babaIdleBounce {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-5px) scaleY(1.02); }
+        }
+        .baba-anim-idle {
+            animation: babaIdleBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes babaHop {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            35% { transform: translateY(-13px) rotate(-5deg); }
+            70% { transform: translateY(-4px) rotate(5deg); }
+        }
+        .baba-anim-hop {
+            animation: babaHop 0.72s ease-in-out infinite;
+        }
+
+        @keyframes babaPanicJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-18px) scale(1.06); }
+        }
+        .baba-anim-panic {
+            animation: babaPanicJump 0.32s ease-in-out infinite;
+        }
+
+        @keyframes babaSlipLeap {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-30px) rotate(-13deg) scale(1.15); }
+            50% { transform: translateY(-8px) rotate(11deg) scale(1.08); }
+            75% { transform: translateY(-24px) rotate(-9deg) scale(1.12); }
+            100% { transform: translateY(0) rotate(0deg) scale(1); }
+        }
+        .baba-anim-leap {
+            animation: babaSlipLeap 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2;
+        }
+
+        /* Articulated Arms & Sweat Drops */
+        @keyframes babaArmWaveRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-30deg); }
+        }
+        .baba-right-arm {
+            transform-origin: 76px 74px;
+            animation: babaArmWaveRight 0.68s ease-in-out infinite;
+        }
+        .baba-left-arm {
+            transform-origin: 44px 74px;
+            transition: transform 0.25s ease;
+        }
+        .baba-arms-up .baba-left-arm {
+            transform: rotate(52deg);
+        }
+        .baba-arms-up .baba-right-arm {
+            animation: none;
+            transform: rotate(-52deg);
+        }
+
+        @keyframes sweatDropPop {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
+            50% { opacity: 1; transform: translateY(-7px) scale(1.2); }
+        }
+        .baba-sweat-drop {
+            opacity: 0;
+        }
+        .baba-anim-panic .baba-sweat-drop {
+            animation: sweatDropPop 0.42s ease-in-out infinite;
+        }
+
+        /* Punchy 2-3 Word Comic Callout Pop */
+        @keyframes calloutPop {
+            0% { transform: scale(0.72); }
+            60% { transform: scale(1.14); }
+            100% { transform: scale(1); }
+        }
+        .callout-pop {
+            animation: calloutPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         body.is-playing #treeGlowPill {
             padding: 0.2rem 0.5rem;
             font-size: 9px;
@@ -461,6 +569,95 @@
                  CHRISTMAS TREE & PRESENTS (Moves Smoothly to Side While Playing)
                  ==================================================================== -->
             <div id="christmasTreeDock" class="flex flex-col items-center justify-center w-full">
+
+                <!-- Full-Body Baba Noel Jumping Above the Christmas Tree + Punchy 2-3 Word Callout -->
+                <div id="treeBabaPerch" class="relative w-full max-w-[300px] sm:max-w-[360px] -mb-2 sm:-mb-3 flex items-center justify-center gap-1.5 sm:gap-2.5 z-20 pointer-events-none select-none">
+
+                    <!-- Full-Body Animated SVG Baba Noel Character -->
+                    <div id="babaNoelAvatar" class="baba-anim-idle shrink-0 w-20 h-24 sm:w-28 sm:h-32 drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)] transition-all duration-500">
+                        <svg viewBox="0 0 120 145" class="w-full h-full overflow-visible">
+                            <!-- Ground Shadow Under Boots -->
+                            <ellipse cx="60" cy="138" rx="24" ry="5" fill="rgba(0, 0, 0, 0.42)" />
+
+                            <!-- Cute Santa Legs & Black Boots -->
+                            <g id="babaLegsGroup">
+                                <rect x="44" y="106" width="12" height="20" rx="4" fill="#8c1d2b" />
+                                <rect x="64" y="106" width="12" height="20" rx="4" fill="#8c1d2b" />
+                                <!-- White Boot Cuffs -->
+                                <rect x="42" y="120" width="15" height="5" rx="2.5" fill="#fffdf9" />
+                                <rect x="63" y="120" width="15" height="5" rx="2.5" fill="#fffdf9" />
+                                <!-- Shiny Black Boots -->
+                                <path d="M39 125 L57 125 L57 135 Q46 136 37 134 Q36 129 39 125 Z" fill="#181210" stroke="#f5c869" stroke-width="0.9" />
+                                <path d="M63 125 L81 125 Q84 129 83 134 Q74 136 63 135 Z" fill="#181210" stroke="#f5c869" stroke-width="0.9" />
+                            </g>
+
+                            <!-- Left Arm (Raises Up in Panic / Leap) -->
+                            <g class="baba-left-arm">
+                                <path d="M44 74 Q25 66 22 52" fill="none" stroke="#9c1f30" stroke-width="11" stroke-linecap="round" />
+                                <circle cx="22" cy="50" r="6.5" fill="#fffaf0" />
+                            </g>
+
+                            <!-- Right Waving Arm -->
+                            <g class="baba-right-arm">
+                                <path d="M76 74 Q95 64 98 48" fill="none" stroke="#9c1f30" stroke-width="11" stroke-linecap="round" />
+                                <circle cx="98" cy="46" r="6.5" fill="#fffaf0" />
+                            </g>
+
+                            <!-- Jolly Round Santa Coat Body -->
+                            <path d="M36 110 Q35 68 60 68 Q85 68 84 110 Z" fill="#9c1f30" stroke="#f5c869" stroke-width="1.3" />
+                            <!-- White Fur Center Trim & Bottom Hem -->
+                            <rect x="55" y="68" width="10" height="42" fill="#fffdf9" />
+                            <rect x="34" y="105" width="52" height="7" rx="3.5" fill="#fffdf9" />
+                            <!-- Black Belt & Golden Buckle -->
+                            <rect x="36" y="88" width="48" height="8" rx="2" fill="#1b1412" />
+                            <rect x="52" y="86" width="16" height="12" rx="2.5" fill="none" stroke="#f5c869" stroke-width="2.5" />
+
+                            <!-- Warm Rosy Head -->
+                            <circle cx="60" cy="48" r="18.5" fill="#ffd7ba" />
+                            <!-- Rosy Cheeks -->
+                            <circle cx="49" cy="51" r="3.6" fill="#f28482" opacity="0.8" />
+                            <circle cx="71" cy="51" r="3.6" fill="#f28482" opacity="0.8" />
+                            <!-- Playful Raised Eyebrows -->
+                            <path d="M49 39 Q53 36 57 39" fill="none" stroke="#4a3525" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="M63 38 Q67 34 71 38" fill="none" stroke="#4a3525" stroke-width="1.8" stroke-linecap="round" />
+                            <!-- Twinkling Eyes -->
+                            <circle cx="53" cy="44" r="2.3" fill="#1e130c" />
+                            <circle cx="67" cy="44" r="2.3" fill="#1e130c" />
+                            <circle cx="53.8" cy="43.2" r="0.8" fill="#ffffff" />
+                            <circle cx="67.8" cy="43.2" r="0.8" fill="#ffffff" />
+                            <!-- Cute Nose -->
+                            <circle cx="60" cy="49" r="3" fill="#e5989b" />
+
+                            <!-- Fluffy White Beard & Mustache -->
+                            <path d="M41 49 Q40 75 60 78 Q80 75 79 49 Q71 56 60 54 Q49 56 41 49 Z" fill="#fffdf9" />
+                            <path d="M46 53 Q54 49 60 53 Q66 49 74 53 Q68 59 60 55 Q52 59 46 53 Z" fill="#f4ede2" />
+
+                            <!-- Classic Red Santa Hat & Bouncing Pom-Pom -->
+                            <path d="M40 36 Q47 10 75 14 Q89 18 93 32 Q79 26 73 34 Z" fill="#9c1f30" />
+                            <rect x="38" y="32" width="44" height="8" rx="4" fill="#fffdf9" />
+                            <circle cx="95" cy="33" r="6" fill="#fffdf9" />
+
+                            <!-- Animated Sweat Drops (Appear in 90%+ Panic Mode) -->
+                            <g fill="#7dd3fc" stroke="#ffffff" stroke-width="0.7">
+                                <path class="baba-sweat-drop" d="M34 34 Q30 41 34 44 Q38 41 34 34 Z" />
+                                <path class="baba-sweat-drop" style="animation-delay: 0.22s;" d="M86 24 Q82 31 86 34 Q90 31 86 24 Z" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Punchy 2-3 Word Comic Reaction Pill -->
+                    <div id="babaSpeechBubble" class="relative rounded-2xl bg-pine-950/90 border border-amberwarm-400/65 px-2.5 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_6px_18px_rgba(0,0,0,0.55)]">
+                        <!-- Little Speech Pointer Triangle Toward Baba Noel -->
+                        <div class="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 rotate-45 bg-pine-950/95 border-l border-b border-amberwarm-400/65"></div>
+                        <p id="babaSpeechText" class="relative font-display font-bold text-xs sm:text-base tracking-wide text-amberwarm-200 whitespace-nowrap">
+                            Catch it, UU! 😏
+                        </p>
+                        <span id="babaSlipBadge" class="hidden mt-0.5 inline-block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-crimson-800/90 text-amberwarm-200 border border-amberwarm-400/45">
+                            0 Slips 😂
+                        </span>
+                    </div>
+                </div>
+
                 <div id="christmasTreeWrapper" class="relative w-full max-w-[260px] sm:max-w-[355px] mx-auto select-none transition-all duration-700">
                     <!-- Soft Radial Halo Behind the Tree (Feather-Graded Without Heavy GPU Blur) -->
                     <div id="treeAmbientHalo" class="pointer-events-none absolute inset-2 rounded-full transition-opacity duration-700" style="background: radial-gradient(circle, rgba(245, 200, 105, 0.24) 0%, rgba(245, 200, 105, 0.08) 52%, transparent 74%); opacity: 0.35;"></div>
@@ -693,63 +890,11 @@
     </main>
 
     <!-- ==========================================================================
-         FLOATING TRANSPARENT SIDE TRACKER POP-UP (BABA NOEL + STARLIGHT TANK)
+         FLOATING TRANSPARENT SIDE TRACKER POP-UP (STARLIGHT TANK + HOLD TRIGGER)
          Positioned cleanly away from the side-docked tree & star-chase arena
          ========================================================================== -->
     <aside id="magicTankSection" aria-label="Starlight Magic Tracker"
-           class="transparent-tracker-hud fixed bottom-2.5 left-2.5 right-2.5 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[335px] z-40 rounded-2xl p-2.5 sm:p-4 flex flex-col items-center">
-
-        <!-- Compact Animated Baba Noel Guide + Semi-Transparent Speech Bubble -->
-        <div class="w-full flex items-center gap-2 sm:gap-2.5 mb-2">
-            <div id="babaNoelAvatar" class="baba-bob shrink-0 w-11 h-11 sm:w-16 sm:h-16 rounded-xl bg-pine-950/45 border border-amberwarm-400/40 flex items-center justify-center p-1 shadow">
-                <!-- Illustrated SVG Baba Noel -->
-                <svg viewBox="0 0 110 110" class="w-full h-full overflow-visible">
-                    <!-- Santa Coat Shoulders -->
-                    <path d="M22 104 Q24 76 55 76 Q86 76 88 104 Z" fill="#9c1f30" stroke="#f5c869" stroke-width="1.5" />
-                    <rect x="50" y="76" width="10" height="28" fill="#fffaf0" />
-                    <circle cx="55" cy="85" r="2.2" fill="#d49435" />
-                    <circle cx="55" cy="95" r="2.2" fill="#d49435" />
-
-                    <!-- Waving Left Arm -->
-                    <g class="baba-wave-arm">
-                        <path d="M76 82 Q95 66 96 52" fill="none" stroke="#9c1f30" stroke-width="11" stroke-linecap="round" />
-                        <circle cx="96" cy="50" r="6.5" fill="#fffaf0" />
-                    </g>
-
-                    <!-- Warm Rosy Face -->
-                    <circle cx="55" cy="52" r="19" fill="#ffd7ba" />
-                    <!-- Rosy Cheeks -->
-                    <circle cx="44" cy="55" r="3.8" fill="#f28482" opacity="0.7" />
-                    <circle cx="66" cy="55" r="3.8" fill="#f28482" opacity="0.7" />
-                    <!-- Twinkling Eyes -->
-                    <circle cx="48" cy="48" r="2.3" fill="#1e130c" />
-                    <circle cx="62" cy="48" r="2.3" fill="#1e130c" />
-                    <circle cx="48.8" cy="47.2" r="0.8" fill="#ffffff" />
-                    <circle cx="62.8" cy="47.2" r="0.8" fill="#ffffff" />
-                    <!-- Cute Nose -->
-                    <circle cx="55" cy="53" r="3" fill="#e5989b" />
-
-                    <!-- Fluffy White Beard & Mustache -->
-                    <path d="M36 53 Q35 80 55 83 Q75 80 74 53 Q66 60 55 58 Q44 60 36 53 Z" fill="#fffdf9" />
-                    <path d="M41 57 Q49 53 55 57 Q61 53 69 57 Q63 63 55 59 Q47 63 41 57 Z" fill="#f4ede2" />
-
-                    <!-- Classic Red Santa Hat & Pom-Pom -->
-                    <path d="M35 40 Q42 14 70 18 Q84 22 88 36 Q74 30 68 38 Z" fill="#9c1f30" />
-                    <rect x="33" y="36" width="44" height="8" rx="4" fill="#fffdf9" />
-                    <circle cx="90" cy="37" r="6" fill="#fffdf9" />
-                </svg>
-            </div>
-
-            <!-- Baba Noel Speech Bubble -->
-            <div class="relative flex-1 rounded-xl bg-pine-950/45 border border-amberwarm-400/35 px-2.5 py-1.5 sm:px-3 sm:py-2">
-                <p class="hud-crisp-text text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-amberwarm-400 font-semibold mb-0.5">
-                    Baba Noel says:
-                </p>
-                <p id="babaSpeechText" class="hud-crisp-text font-serif italic text-[11px] sm:text-[13px] text-amberwarm-200 leading-snug">
-                    Press &amp; hold the golden button below whenever you’re ready, UU! Then slide across the screen to catch that star! 🎅✨
-                </p>
-            </div>
-        </div>
+           class="transparent-tracker-hud fixed bottom-2.5 left-2.5 right-2.5 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[320px] z-40 rounded-2xl p-2.5 sm:p-3.5 flex flex-col items-center">
 
         <!-- Starlight Capture Progress Header & Bar -->
         <div class="w-full mb-2 px-0.5">
@@ -825,35 +970,104 @@
             updateTreeLightsProgress();
         }
 
-        function updateBabaNoelChaseSpeech() {
-            const speechEl = document.getElementById('babaSpeechText');
+        const SARCASTIC_BABA_JOKES = {
+            early: [
+                'My grandma’s faster! 👵',
+                'You call that chasing?! 🥱',
+                'Wake me up at 90%! 😴'
+            ],
+            mid: [
+                'Sweating yet, UU?! 💦',
+                'Still won’t catch it! 😜',
+                'Ooh, big effort! 🙄'
+            ],
+            falseHope: [
+                '94%?! HAHAHA WATCH— 😈',
+                'SO CLOSE!! (NOT) 😂',
+                'HOLD YOUR BREATH!! 🤣'
+            ],
+            slips: [
+                'SIKE!! HAHAHAHA!! 🤣',
+                'NICE TRY, UU!! 😈',
+                'SKRRRT!! BYE!! 🏎️💨',
+                'LMAO SO CLOSE!! 😂',
+                'ALMOST HAD IT!! 😜',
+                'CRY ABOUT IT!! 🤣'
+            ]
+        };
+
+        let lastJokeBucket = '';
+        let currentJokeIndex = 0;
+
+        function setBabaCharacterPose(poseClass, armsUp) {
             const avatarEl = document.getElementById('babaNoelAvatar');
-            if (!speechEl || !avatarEl) return;
+            if (!avatarEl) return;
+            avatarEl.classList.remove('baba-anim-idle', 'baba-anim-hop', 'baba-anim-panic', 'baba-anim-leap', 'baba-arms-up');
+            void avatarEl.offsetWidth;
+            avatarEl.classList.add(poseClass);
+            if (armsUp) avatarEl.classList.add('baba-arms-up');
+        }
 
-            avatarEl.classList.remove('baba-cheer');
-            avatarEl.classList.add('baba-bob');
+        function triggerBubblePop(newText) {
+            const speechEl = document.getElementById('babaSpeechText');
+            const bubbleEl = document.getElementById('babaSpeechBubble');
+            if (!speechEl) return;
+            if (speechEl.textContent !== newText) {
+                speechEl.textContent = newText;
+                if (bubbleEl) {
+                    bubbleEl.classList.remove('callout-pop');
+                    void bubbleEl.offsetWidth;
+                    bubbleEl.classList.add('callout-pop');
+                }
+            }
+        }
 
-            if (!chaseState.gameStarted) {
-                speechEl.textContent = 'Press & hold the golden button below whenever you’re ready, UU! Then slide across the screen to catch that star! 🎅✨';
+        function updateBabaNoelChaseSpeech(forceSlipJoke = false) {
+            const slipBadge = document.getElementById('babaSlipBadge');
+
+            if (slipBadge && chaseState.slipCount > 0) {
+                slipBadge.classList.remove('hidden');
+                slipBadge.textContent = `${chaseState.slipCount} ${chaseState.slipCount === 1 ? 'Slip' : 'Slips'} 😂`;
+            }
+
+            if (forceSlipJoke) {
+                setBabaCharacterPose('baba-anim-leap', true);
+                const slipIdx = (chaseState.slipCount - 1) % SARCASTIC_BABA_JOKES.slips.length;
+                triggerBubblePop(SARCASTIC_BABA_JOKES.slips[slipIdx]);
+                lastJokeBucket = 'slip';
                 return;
             }
 
-            if (state.tankFill >= 90) {
-                speechEl.textContent = chaseState.isLockedOn
-                    ? '94%!! SOOO CLOSE, UU!! Hold steady right on it—almost 100%! 🔥🌟'
-                    : 'Ohhh it slipped right at 95%!! 😂 Chase it back across the screen! 🎅💨';
-            } else if (chaseState.slipCount > 0 && state.tankFill >= 75) {
-                speechEl.textContent = 'Haha this star loves teasing you, UU! You almost had it—keep sliding! ✨😜';
-            } else if (state.tankFill >= 50) {
-                speechEl.textContent = chaseState.isLockedOn
-                    ? 'You’ve got it locked in! Watch that bar climb—keep following! ✨'
-                    : 'Nice tracking! Slide over to the star and hold your ring on it! 🌟';
-            } else if (chaseState.isHolding) {
-                speechEl.textContent = chaseState.isLockedOn
-                    ? 'Awesome! Keep your golden ring over the star to charge it up! 🌟'
-                    : 'Slide your finger across the screen toward the glowing star! 🎅';
-            } else {
-                speechEl.textContent = 'Press & hold again to keep chasing the star before it cools down! ✨';
+            if (!chaseState.gameStarted) {
+                setBabaCharacterPose('baba-anim-idle', false);
+                triggerBubblePop('Catch it, UU! 😏');
+                return;
+            }
+
+            if (!chaseState.isHolding) {
+                setBabaCharacterPose('baba-anim-idle', false);
+                triggerBubblePop(state.tankFill >= 80 ? 'Scared?! ☕' : 'Giving up?! 😜');
+                lastJokeBucket = 'paused';
+                return;
+            }
+
+            let bucket = 'early';
+            if (state.tankFill >= 88) {
+                bucket = 'falseHope';
+            } else if (state.tankFill >= 48) {
+                bucket = 'mid';
+            }
+
+            if (bucket !== lastJokeBucket) {
+                lastJokeBucket = bucket;
+                if (bucket === 'falseHope') {
+                    setBabaCharacterPose('baba-anim-panic', true);
+                } else {
+                    setBabaCharacterPose('baba-anim-hop', false);
+                }
+                const pool = SARCASTIC_BABA_JOKES[bucket];
+                triggerBubblePop(pool[currentJokeIndex % pool.length]);
+                currentJokeIndex++;
             }
         }
 
@@ -954,7 +1168,7 @@
             if (!chaseState.gameStarted) {
                 chaseState.timePhase += dt * 2.4;
                 const idleX = w * 0.5 + Math.sin(chaseState.timePhase * 0.7) * 18;
-                const idleY = Math.min(235, h * 0.27) + Math.cos(chaseState.timePhase) * 8;
+                const idleY = Math.min(285, h * 0.34) + Math.cos(chaseState.timePhase) * 8;
                 chaseState.starX = idleX;
                 chaseState.starY = idleY;
 
@@ -1093,12 +1307,14 @@
                     chaseState.velX = Math.cos(escapeAngle) * 380;
                     chaseState.velY = Math.sin(escapeAngle) * 380;
                     playTankTapChime(980);
+                    updateChaseProgressVisuals();
+                    updateBabaNoelChaseSpeech(true);
+                } else {
+                    updateChaseProgressVisuals();
+                    if (!wasLocked || milestone > 0) updateBabaNoelChaseSpeech(false);
                 }
-
-                updateChaseProgressVisuals();
-                if (!wasLocked || milestone > 0) updateBabaNoelChaseSpeech();
             } else {
-                if (wasLocked) updateBabaNoelChaseSpeech();
+                if (wasLocked) updateBabaNoelChaseSpeech(false);
                 if (state.tankFill > 0 && (now - chaseState.lastCatchTime > CHASE_GRACE_MS)) {
                     state.tankFill = Math.max(0, state.tankFill - CHASE_DECAY_PER_SEC * dt);
                     updateChaseProgressVisuals();
