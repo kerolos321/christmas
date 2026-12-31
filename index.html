@@ -74,17 +74,19 @@
 
         body.is-playing #christmasTreeDock {
             position: fixed;
-            left: 0.5rem;
-            bottom: 10.25rem;
-            width: 124px;
+            left: 0.65rem;
+            bottom: 6.75rem;
+            width: 118px;
+            align-items: flex-start;
             z-index: 30;
             margin: 0;
         }
 
         @media (min-width: 390px) {
             body.is-playing #christmasTreeDock {
-                width: 136px;
-                bottom: 10.5rem;
+                left: 0.85rem;
+                width: 128px;
+                bottom: 7rem;
             }
         }
 
@@ -95,6 +97,7 @@
                 bottom: auto;
                 transform: translateY(-50%);
                 width: 215px;
+                align-items: center;
             }
         }
 
@@ -105,32 +108,54 @@
             }
         }
 
-        /* Baba Noel Full-Body Character Perched Above the Tree */
+        /* Baba Noel Full-Body Character Perched Above the Tree (100% Inside Mobile Viewport) */
         #treeBabaPerch {
             transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         body.is-playing #treeBabaPerch {
-            width: 175px;
-            margin-bottom: -0.35rem;
+            width: max-content;
+            max-width: calc(100vw - 1.5rem);
+            justify-content: flex-start;
+            padding-left: 0.1rem;
+            margin-bottom: 0.15rem;
         }
 
         @media (min-width: 640px) {
             body.is-playing #treeBabaPerch {
-                width: 245px;
-                margin-bottom: -0.25rem;
+                width: 255px;
+                justify-content: center;
+                padding-left: 0;
+                margin-bottom: -0.2rem;
             }
         }
 
         body.is-playing #babaNoelAvatar {
-            width: 3.3rem;
-            height: 4rem;
+            width: 3.1rem;
+            height: 3.75rem;
         }
 
         @media (min-width: 640px) {
             body.is-playing #babaNoelAvatar {
                 width: 5.2rem;
                 height: 6.2rem;
+            }
+        }
+
+        body.is-playing #babaSpeechBubble {
+            padding: 0.25rem 0.6rem;
+        }
+
+        body.is-playing #babaSpeechText {
+            font-size: 11px;
+        }
+
+        @media (min-width: 640px) {
+            body.is-playing #babaSpeechBubble {
+                padding: 0.375rem 0.875rem;
+            }
+            body.is-playing #babaSpeechText {
+                font-size: 0.95rem;
             }
         }
 
@@ -259,7 +284,7 @@
             opacity: 0.72;
         }
 
-        /* Rich Radiant Tree Illumination Once Starlight Reaches 100% */
+        /* Rich Radiant Tree Illumination Once Starlight Reaches 92%+ */
         @keyframes treeHaloRadiant {
             0%, 100% { transform: scale(1.08); opacity: 0.92; }
             50% { transform: scale(1.24); opacity: 1; }
@@ -287,31 +312,6 @@
         #treeStarRaysGroup {
             transform-origin: 250px 52px;
             animation: starRaysRotateSlow 24s linear infinite;
-        }
-
-        @keyframes babaBob {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-        .baba-bob {
-            animation: babaBob 2.2s ease-in-out infinite;
-        }
-
-        @keyframes babaWave {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(-18deg); }
-        }
-        .baba-wave-arm {
-            transform-origin: 64px 72px;
-            animation: babaWave 0.65s ease-in-out infinite;
-        }
-
-        @keyframes babaCheerJump {
-            0%, 100% { transform: translateY(0) scale(1); }
-            40% { transform: translateY(-10px) scale(1.05); }
-        }
-        .baba-cheer {
-            animation: babaCheerJump 0.55s ease-in-out infinite;
         }
 
         @keyframes holdPromptFloat {
@@ -558,8 +558,8 @@
     <!-- ==========================================================================
          MAIN KEEPSAKE STAGE: CENTERED CHRISTMAS TREE + SIDE TRANSPARENT HUD
          ========================================================================== -->
-    <main class="relative z-30 max-w-5xl mx-auto px-3 sm:px-6 pt-2 sm:pt-3 pb-44 sm:pb-24">
-        <p id="stageInstruction" class="text-center font-serif italic text-xs sm:text-lg text-amberwarm-200/90 max-w-xl mx-auto mb-2.5 sm:mb-6 px-2">
+    <main class="relative z-30 max-w-5xl mx-auto px-3 sm:px-6 pt-2 sm:pt-3 pb-36 sm:pb-24">
+        <p id="stageInstruction" class="text-center font-serif italic text-xs sm:text-lg text-amberwarm-200/90 max-w-xl mx-auto mb-2 sm:mb-6 px-2">
             Press &amp; hold the golden button below to begin chasing the enchanted Christmas star!
         </p>
 
@@ -571,7 +571,7 @@
             <div id="christmasTreeDock" class="flex flex-col items-center justify-center w-full">
 
                 <!-- Full-Body Baba Noel Jumping Above the Christmas Tree + Punchy 2-3 Word Callout -->
-                <div id="treeBabaPerch" class="relative w-full max-w-[300px] sm:max-w-[360px] -mb-2 sm:-mb-3 flex items-center justify-center gap-1.5 sm:gap-2.5 z-20 pointer-events-none select-none">
+                <div id="treeBabaPerch" class="relative w-full max-w-[300px] sm:max-w-[360px] -mb-1 sm:-mb-3 flex items-center justify-center gap-2 sm:gap-2.5 z-20 pointer-events-none select-none">
 
                     <!-- Full-Body Animated SVG Baba Noel Character -->
                     <div id="babaNoelAvatar" class="baba-anim-idle shrink-0 w-20 h-24 sm:w-28 sm:h-32 drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)] transition-all duration-500">
@@ -897,7 +897,7 @@
            class="transparent-tracker-hud fixed bottom-2.5 left-2.5 right-2.5 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[320px] z-40 rounded-2xl p-2.5 sm:p-3.5 flex flex-col items-center">
 
         <!-- Starlight Capture Progress Header & Bar -->
-        <div class="w-full mb-2 px-0.5">
+        <div id="chaseProgressHeader" class="w-full mb-2 px-0.5 transition-all duration-200">
             <div class="flex items-center justify-between text-[9px] sm:text-[10px] uppercase tracking-widest text-amberwarm-200 mb-1">
                 <span class="hud-crisp-text font-semibold">Starlight Magic Captured</span>
                 <span id="chasePercentLabel" class="hud-crisp-text font-bold text-xs sm:text-sm text-amberwarm-400 tabular-nums">0%</span>
@@ -908,7 +908,7 @@
         </div>
 
         <!-- Interactive Press & Hold Trigger Button (Starts the Full-Screen Chase) -->
-        <div id="chasePromptOverlay" class="w-full flex justify-center">
+        <div id="chasePromptOverlay" class="w-full flex justify-center transition-all duration-200">
             <button id="startHoldChaseBtn" type="button"
                     class="hold-prompt-pill touch-manipulation select-none cursor-pointer w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amberwarm-500 via-amberwarm-400 to-amberwarm-500 text-pine-950 text-xs font-bold shadow-[0_6px_20px_rgba(245,200,105,0.35)] hover:brightness-110 active:scale-95 transition-transform">
                 <span id="startHoldBtnLabel">👆 Press &amp; Hold Here to Start Chasing ✨</span>
@@ -1160,9 +1160,9 @@
             const w = canvas.width;
             const h = canvas.height;
             const isMobile = w < 640;
-            const marginX = isMobile ? 32 : Math.max(46, w * 0.07);
+            const marginX = isMobile ? 28 : Math.max(46, w * 0.07);
             const marginTop = isMobile ? 96 : 92;
-            const marginBot = isMobile ? 168 : Math.max(54, h * 0.08);
+            const marginBot = isMobile ? 112 : Math.max(54, h * 0.08);
 
             // Keep the star gently hovering in place until the user presses & holds the Start button
             if (!chaseState.gameStarted) {
@@ -1260,7 +1260,7 @@
             while (chaseState.trail.length > 22) chaseState.trail.shift();
 
             // Generous catcher ring so it feels smooth and rewarding to lock onto
-            const captureRadius = window.innerWidth < 640 ? 48 : 44;
+            const captureRadius = window.innerWidth < 640 ? 40 : 42;
             const dx = chaseState.starX - chaseState.catcherX;
             const dy = chaseState.starY - chaseState.catcherY;
             const dist = Math.hypot(dx, dy);
@@ -1772,16 +1772,32 @@
         let masterBus = null;
         let sfxBus = null;
         let isMusicOn = true;
-        let melodyInterval = null;
+        let melodyTimeout = null;
+        let melodyRunning = false;
         let melodyStep = 0;
 
-        // "We Wish You a Merry Christmas" & "Silent Night" Music-Box Bell Notes (Hz, beats)
+        // Iconic "Jingle Bells" Chorus in Crisp Octave-5 Music-Box Bell Frequencies (Hz, beats)
         const CHRISTMAS_MELODY = [
-            [293.66, 1], [392.00, 1], [392.00, 0.5], [440.00, 0.5], [392.00, 0.5], [369.99, 0.5],
-            [329.63, 1], [329.63, 1], [329.63, 1], [440.00, 1], [440.00, 0.5], [493.88, 0.5],
-            [440.00, 0.5], [392.00, 0.5], [369.99, 1], [293.66, 1], [293.66, 1], [493.88, 1],
-            [493.88, 0.5], [523.25, 0.5], [493.88, 0.5], [440.00, 0.5], [392.00, 1], [329.63, 1],
-            [293.66, 0.5], [293.66, 0.5], [329.63, 1], [440.00, 1], [369.99, 1], [392.00, 2]
+            // Jin-gle bells, jin-gle bells, jin-gle all the way!
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5],
+            [659.25, 4],
+            // Oh what fun it is to ride in a one-horse o-pen sleigh, hey!
+            [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+            [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+            [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1],
+            [587.33, 2], [783.99, 2],
+            // Jin-gle bells, jin-gle bells, jin-gle all the way!
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [659.25, 1], [659.25, 2],
+            [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5],
+            [659.25, 4],
+            // Oh what fun it is to ride in a one-horse o-pen sleigh!
+            [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+            [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+            [783.99, 1], [783.99, 1], [698.46, 1], [587.33, 1],
+            [523.25, 4]
         ];
 
         function ensureAudioReady() {
@@ -1791,14 +1807,14 @@
                     if (!AudioContextCtor) return false;
                     audioCtx = new AudioContextCtor();
                     masterBus = audioCtx.createGain();
-                    masterBus.gain.value = isMusicOn ? 0.55 : 0.0001;
+                    masterBus.gain.value = isMusicOn ? 0.72 : 0.0001;
                     masterBus.connect(audioCtx.destination);
 
                     sfxBus = audioCtx.createGain();
-                    sfxBus.gain.value = 0.65;
+                    sfxBus.gain.value = 0.75;
                     sfxBus.connect(audioCtx.destination);
                 }
-                if (audioCtx.state === 'suspended') {
+                if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
                     audioCtx.resume();
                 }
                 return true;
@@ -1807,7 +1823,7 @@
             }
         }
 
-        function playMusicBoxBell(freq, duration = 1.1, volume = 0.12, destBus = null) {
+        function playMusicBoxBell(freq, duration = 1.0, volume = 0.14, destBus = null) {
             if (!ensureAudioReady()) return;
             const target = destBus || masterBus;
             if (!target) return;
@@ -1824,10 +1840,10 @@
             oscOvertone.frequency.setValueAtTime(freq * 2, now);
 
             const overtoneGain = audioCtx.createGain();
-            overtoneGain.gain.setValueAtTime(0.18, now);
+            overtoneGain.gain.setValueAtTime(0.22, now);
 
             noteGain.gain.setValueAtTime(0.0001, now);
-            noteGain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+            noteGain.gain.exponentialRampToValueAtTime(volume, now + 0.014);
             noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
             oscFundamental.connect(noteGain);
@@ -1841,22 +1857,36 @@
             oscOvertone.stop(now + duration + 0.04);
         }
 
-        function playTankTapChime(freq = 660) {
+        function playTankTapChime(freq = 784) {
             if (!isMusicOn) return;
-            playMusicBoxBell(freq, 0.75, 0.09, sfxBus);
+            playMusicBoxBell(freq, 0.72, 0.11, sfxBus);
+        }
+
+        function scheduleNextMelodyNote() {
+            if (!melodyRunning) return;
+            const [freq, beats] = CHRISTMAS_MELODY[melodyStep % CHRISTMAS_MELODY.length];
+            const stepMs = Math.round(beats * 270);
+
+            if (isMusicOn && audioCtx) {
+                if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+                    audioCtx.resume();
+                }
+                if (audioCtx.state === 'running') {
+                    playMusicBoxBell(freq, 0.55 + beats * 0.38, 0.13, masterBus);
+                    if (melodyStep % 4 === 0) {
+                        playMusicBoxBell(freq * 0.5, 0.95, 0.07, masterBus);
+                    }
+                    melodyStep++;
+                }
+            }
+
+            melodyTimeout = setTimeout(scheduleNextMelodyNote, stepMs);
         }
 
         function startChristmasMelodyLoop() {
-            if (melodyInterval) return;
-            melodyInterval = setInterval(() => {
-                if (!isMusicOn || !audioCtx || audioCtx.state !== 'running') return;
-                const [freq, beats] = CHRISTMAS_MELODY[melodyStep % CHRISTMAS_MELODY.length];
-                playMusicBoxBell(freq, 0.75 + beats * 0.45, 0.085, masterBus);
-                if (melodyStep % 3 === 0) {
-                    playMusicBoxBell(freq * 0.5, 1.2, 0.045, masterBus);
-                }
-                melodyStep++;
-            }, 460);
+            if (melodyRunning) return;
+            melodyRunning = true;
+            scheduleNextMelodyNote();
         }
 
         function updateMusicButtonUi() {
@@ -1871,7 +1901,7 @@
         function toggleMusic() {
             isMusicOn = !isMusicOn;
             if (ensureAudioReady() && masterBus) {
-                masterBus.gain.setTargetAtTime(isMusicOn ? 0.55 : 0.0001, audioCtx.currentTime, 0.08);
+                masterBus.gain.setTargetAtTime(isMusicOn ? 0.72 : 0.0001, audioCtx.currentTime, 0.06);
                 if (isMusicOn) startChristmasMelodyLoop();
             }
             updateMusicButtonUi();
@@ -1886,8 +1916,8 @@
                 isMusicOn = true;
                 updateMusicButtonUi();
                 startChristmasMelodyLoop();
-                playMusicBoxBell(587.33, 1.1, 0.11, sfxBus);
-                setTimeout(() => playMusicBoxBell(783.99, 1.3, 0.11, sfxBus), 140);
+                playMusicBoxBell(659.25, 0.9, 0.14, sfxBus);
+                setTimeout(() => playMusicBoxBell(783.99, 1.1, 0.14, sfxBus), 130);
             }
 
             spawnSparkleBurst(window.innerWidth / 2, window.innerHeight / 2, 26, true);
@@ -1909,13 +1939,16 @@
             updateChaseProgressVisuals();
 
             const promptOverlay = document.getElementById('chasePromptOverlay');
+            const progressHeader = document.getElementById('chaseProgressHeader');
             const startHoldBtn = document.getElementById('startHoldChaseBtn');
             const startHoldLabel = document.getElementById('startHoldBtnLabel');
             const trackerHud = document.getElementById('magicTankSection');
 
             function startHoldingAt(clientX, clientY, isTouch) {
                 if (state.isTankFull) return;
-                ensureAudioReady();
+                if (ensureAudioReady() && isMusicOn) {
+                    startChristmasMelodyLoop();
+                }
                 if (!chaseState.gameStarted) {
                     chaseState.gameStarted = true;
                     document.body.classList.add('chase-active', 'is-playing');
@@ -1930,7 +1963,8 @@
                 chaseState.isHolding = true;
                 updateChasePointerCoords(clientX, clientY, isTouch);
                 if (trackerHud) trackerHud.classList.add('hud-passthrough');
-                if (promptOverlay) promptOverlay.classList.add('opacity-0');
+                if (promptOverlay) promptOverlay.classList.add('hidden');
+                if (progressHeader) progressHeader.classList.remove('mb-2');
                 updateBabaNoelChaseSpeech();
             }
 
@@ -1940,7 +1974,8 @@
                 chaseState.isLockedOn = false;
                 if (trackerHud) trackerHud.classList.remove('hud-passthrough');
                 if (!state.isTankFull && promptOverlay) {
-                    promptOverlay.classList.remove('opacity-0');
+                    promptOverlay.classList.remove('hidden');
+                    if (progressHeader) progressHeader.classList.add('mb-2');
                 }
                 updateBabaNoelChaseSpeech();
             }
